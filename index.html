@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OficinaPro IA — Painel profissional 2.8</title>
+<style>
+:root{--navy:#101c2d;--navy2:#172940;--blue:#2463eb;--bg:#f3f6fb;--card:#fff;--text:#172033;--muted:#718096;--line:#e5eaf1;--green:#15966a;--amber:#b7791f;--red:#d64545}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--text)}
+.app{display:flex;min-height:100vh}.sidebar{width:245px;background:var(--navy);color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:24px}.brand{display:flex;align-items:center;gap:11px;padding:0 8px}.logo{width:39px;height:39px;border-radius:12px;background:linear-gradient(135deg,#3d83ff,#1748bc);display:grid;place-items:center;font-weight:900;font-size:19px}.brand strong{display:block;font-size:16px}.brand small{color:#a9bbd0;font-size:11px}.navlabel{font-size:10px;color:#8296ad;letter-spacing:1.3px;padding:0 12px;margin-bottom:-13px}.nav button{width:100%;border:0;background:transparent;color:#c8d4e2;text-align:left;padding:12px;border-radius:9px;cursor:pointer;font-size:13px;margin:2px 0}.nav button.active,.nav button:hover{background:#263d59;color:#fff}.nav button span{display:inline-block;width:25px}.sidebar-foot{margin-top:auto;padding:12px;color:#8ea2ba;font-size:11px;line-height:1.6}.main{flex:1;min-width:0}.topbar{height:70px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px}.crumb{font-size:13px;color:var(--muted)}.user{display:flex;align-items:center;gap:10px;font-size:12px}.avatar{width:34px;height:34px;border-radius:50%;background:#e5edff;color:#2455bf;display:grid;place-items:center;font-weight:800}.content{padding:29px;max-width:1400px;margin:auto}.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:24px}.heading h1{margin:0 0 6px;font-size:25px;letter-spacing:-.5px}.heading p{margin:0;color:var(--muted);font-size:13px}.btn{border:0;border-radius:9px;padding:10px 15px;background:var(--blue);color:#fff;font-weight:650;font-size:12px;cursor:pointer}.btn:hover{filter:brightness(.95)}.btn.secondary{background:#edf2fa;color:#34445b}.btn.danger{background:#fff0f0;color:var(--red)}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:20px}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:13px}.stat{padding:18px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.stat-icon{width:32px;height:32px;border-radius:9px;background:#eef3ff;display:grid;place-items:center}.stat strong{display:block;font-size:26px;margin:13px 0 3px}.stat small{font-size:11px;color:var(--muted)}.grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:16px}.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:15px;margin-top:16px}.stat strong.money{font-size:22px}.trend{display:flex;align-items:end;gap:10px;height:145px;padding:12px 4px 0;border-bottom:1px solid var(--line)}.barcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:7px}.bar{width:100%;max-width:35px;min-height:5px;background:linear-gradient(180deg,#5b91ff,#2463eb);border-radius:6px 6px 2px 2px}.barcol small{font-size:10px;color:var(--muted)}.barcol b{font-size:9px;color:#53647b}.statusline{display:flex;align-items:center;gap:8px;margin:13px 0;font-size:11px}.statusline .track{height:8px;background:#edf1f6;border-radius:20px;flex:1;overflow:hidden}.statusline .fill{height:100%;border-radius:20px}.metric-note{font-size:10px;color:var(--muted);margin-top:5px}.finance-positive{color:#138456!important}.finance-negative{color:#c13f45!important}.finance-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.finance-filters select{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 11px;font-size:12px;color:var(--text)}.finance-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:17px}.finance-summary .stat strong{font-size:21px}.finance-help{background:#f4f7fc;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:11px;color:#5d6b7e;line-height:1.55;margin-bottom:15px}.panel{padding:19px}.panel h3{font-size:14px;margin:0 0 15px}.panel-sub{font-size:11px;color:var(--muted);margin-top:-10px;margin-bottom:15px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:12px}th{text-align:left;color:#8491a3;font-size:10px;text-transform:uppercase;letter-spacing:.6px;padding:11px 9px;border-bottom:1px solid var(--line)}td{padding:13px 9px;border-bottom:1px solid #edf0f5}tr:last-child td{border-bottom:0}.tag{display:inline-block;border-radius:20px;padding:5px 8px;font-size:10px;font-weight:700;background:#eef2f7;color:#596579}.tag.green{background:#e6f7ef;color:#138456}.tag.amber{background:#fff4dc;color:#9b6a13}.tag.blue{background:#eaf0ff;color:#315bc0}.activity{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid #edf0f5;font-size:12px}.activity:last-child{border:0}.dot{width:8px;height:8px;border-radius:50%;background:#3975ed;margin-top:5px;flex:none}.activity small{display:block;color:var(--muted);margin-top:4px}.toolbar{display:flex;gap:9px;align-items:center;margin-bottom:14px}.search{border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px 12px;font-size:12px;min-width:220px;outline:none}.search:focus,input:focus,select:focus,textarea:focus{border-color:#8baaf7;box-shadow:0 0 0 3px #eaf0ff}.empty{text-align:center;padding:38px 15px;color:var(--muted);font-size:13px}.empty b{display:block;color:var(--text);margin-bottom:5px}.actions{display:flex;gap:6px}.mini{border:0;background:#eef3ff;color:#315bc0;border-radius:6px;padding:6px 8px;font-size:10px;cursor:pointer}.mini.del{background:#fff0f0;color:#c43e3e}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:#64748b;font-weight:700}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit;font-size:12px;background:#fff;outline:none}.field textarea{min-height:75px;resize:vertical}.modal-back{position:fixed;inset:0;background:#101c2d88;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal{background:#fff;border-radius:15px;width:min(620px,100%);max-height:90vh;overflow:auto;padding:22px;box-shadow:0 20px 70px #0003}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.modal-head h2{font-size:17px;margin:0}.x{border:0;background:#f0f3f8;border-radius:8px;padding:7px 10px;cursor:pointer}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.notice{background:#eef4ff;border:1px solid #dce7ff;color:#38558b;padding:12px;border-radius:10px;font-size:11px;line-height:1.5;margin-top:16px}.hidden{display:none!important}.mobile-menu{display:none}
+
+.truck-profile{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px;background:#f5f7fb;border:1px solid var(--line);padding:14px;border-radius:10px;margin-bottom:14px}
+.truck-profile small{display:block;color:var(--muted);font-size:10px;font-weight:700;margin-bottom:5px}
+.truck-profile h3{margin:0 0 4px;font-size:16px}
+@media(max-width:650px){.truck-profile{grid-template-columns:1fr}}
+@media(max-width:900px){.sidebar{width:205px}.stats,.finance-summary{grid-template-columns:repeat(2,1fr)}.grid2,.grid3{grid-template-columns:1fr}.content{padding:22px}}
+@media(max-width:650px){.app{display:block}.sidebar{width:100%;padding:13px 14px;gap:10px}.brand{padding:0}.navlabel,.sidebar-foot{display:none}.nav{display:flex;overflow:auto;gap:4px}.nav button{white-space:nowrap;width:auto;padding:9px 11px}.nav button span{width:auto;margin-right:5px}.topbar{height:54px;padding:0 16px}.content{padding:18px 14px}.heading{align-items:center}.heading h1{font-size:21px}.heading p{font-size:11px}.heading .btn{padding:9px 10px}.stats{gap:9px}.stat{padding:13px}.stat strong{font-size:22px}.stat-top{font-size:10px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.toolbar{flex-wrap:wrap}.search{flex:1;min-width:100%}}
+</style>
+
+<style>
+#opAuthGate{position:fixed;inset:0;z-index:9999;background:#f3f6fb;display:flex;align-items:center;justify-content:center;padding:20px;font-family:Inter,system-ui,Arial,sans-serif;color:#172033}
+#opAuthCard{width:min(470px,100%);background:#fff;border:1px solid #e5eaf1;border-radius:18px;padding:28px;box-shadow:0 18px 60px #17203318}
+#opAuthCard h1{font-size:23px;margin:0 0 7px;color:#101c2d}
+#opAuthCard p{font-size:13px;line-height:1.55;color:#64748b;margin:0 0 18px}
+#opAuthCard label{display:block;font-size:12px;font-weight:700;color:#53647b;margin:12px 0 6px}
+#opAuthCard input{width:100%;padding:12px;border:1px solid #dce3ed;border-radius:9px;font:inherit;font-size:13px;box-sizing:border-box}
+#opAuthCard button{border:0;border-radius:9px;padding:12px 15px;font-weight:700;cursor:pointer;font-size:13px}
+#opAuthPrimary{width:100%;background:#2463eb;color:white;margin-top:16px}
+#opAuthSecondary{background:#edf2fa;color:#34445b;width:100%;margin-top:9px}
+#opAuthStatus{font-size:12px;line-height:1.5;margin-top:14px;padding:10px;border-radius:9px;display:none;white-space:pre-wrap}
+#opAuthStatus.info{display:block;background:#eef4ff;color:#38558b}
+#opAuthStatus.error{display:block;background:#fff0f0;color:#a52d35}
+#opAuthStatus.success{display:block;background:#e6f7ef;color:#126b49}
+#opAuthLogout{position:fixed;right:18px;top:82px;z-index:30;background:#fff;border:1px solid #e5eaf1;color:#34445b;padding:8px 11px;border-radius:8px;display:none;cursor:pointer;font-size:11px}
+#opCloudNotice{background:#fff8e8;border:1px solid #f0dfb5;color:#795a1c;padding:11px 14px;border-radius:9px;font-size:11px;margin:0 0 15px;line-height:1.5}
+</style>
+
+</head>
+<body>
+
+<div id="opAuthGate">
+ <div id="opAuthCard">
+  <div style="display:flex;align-items:center;gap:12px;margin-bottom:20px">
+   <div style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#3d83ff,#1748bc);display:grid;place-items:center;color:white;font-size:20px;font-weight:900">O</div>
+   <div><div style="font-size:16px;font-weight:800;color:#101c2d">OficinaPro IA</div><div style="font-size:10px;color:#8296ad;letter-spacing:1px">GESTÃO DIESEL INTELIGENTE</div></div>
+  </div>
+  <h1 id="opAuthTitle">Acesse sua oficina</h1>
+  <p id="opAuthIntro">Entre com seu e-mail e senha ou crie seu acesso para configurar sua oficina.</p>
+  <div id="opAuthFields">
+   <label for="opAuthEmail">E-mail</label><input id="opAuthEmail" type="email" autocomplete="email" placeholder="seuemail@exemplo.com">
+   <label for="opAuthPassword">Senha</label><input id="opAuthPassword" type="password" autocomplete="current-password" placeholder="Mínimo de 8 caracteres">
+  </div>
+  <div id="opOfficeField" style="display:none">
+   <label for="opOfficeName">Nome da oficina</label><input id="opOfficeName" type="text" placeholder="Ex.: Oficina Diesel do João">
+  </div>
+  <button id="opAuthPrimary">Entrar</button>
+  <button id="opAuthSecondary">Criar uma conta</button>
+  <div id="opAuthStatus" role="status"></div>
+  <div style="font-size:10px;color:#8491a3;margin-top:16px;line-height:1.5">A confirmação de e-mail pode ser solicitada pelo Supabase. A chave usada nesta página é pública; nenhuma chave secreta está incluída.</div>
+ </div>
+</div>
+<button id="opAuthLogout" type="button">Sair da conta</button>
+
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">O</div><div><strong>OficinaPro IA</strong><small>GESTÃO DIESEL INTELIGENTE</small></div></div>
+ <div class="navlabel">MENU PRINCIPAL</div>
+ <nav class="nav" id="nav">
+  <button type="button" class="active" data-page="dashboard" onclick="setPage('dashboard')"><span>▦</span> Visão geral</button>
+  <button type="button" data-page="clientes" onclick="setPage('clientes')"><span>♙</span> Clientes</button>
+  <button type="button" data-page="caminhoes" onclick="setPage('caminhoes')"><span>▰</span> Caminhões</button>
+  <button type="button" data-page="os" onclick="setPage('os')"><span>⚙</span> Ordens de serviço</button>
+  <button type="button" data-page="orcamentos" onclick="setPage('orcamentos')"><span>▤</span> Orçamentos</button>
+  <button type="button" data-page="financeiro" onclick="setPage('financeiro')"><span>R$</span> Financeiro</button>
+  <button type="button" data-page="estoque" onclick="setPage('estoque')"><span>▣</span> Estoque e peças</button>
+  <button type="button" data-page="fornecedores" onclick="setPage('fornecedores')"><span>♧</span> Fornecedores</button>
+  <button type="button" data-page="compras" onclick="setPage('compras')"><span>🛒</span> Compras</button>
+  <button type="button" data-page="relatorios" onclick="setPage('relatorios')"><span>▤</span> Relatórios</button>
+  <button type="button" data-page="assistente" onclick="setPage('assistente')"><span>✦</span> Assistente IA</button>
+ </nav>
+ <div class="sidebar-foot">Versão 2.8<br>Compras e fornecedores online.</div>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="crumb">Oficina / <b id="crumb">Visão geral</b></div><div class="user"><div class="avatar">OP</div><div><b>Minha oficina</b><br><span style="color:#8290a2">Administrador</span></div></div></header>
+ <section class="content" id="content"><div id="opCloudNotice">Acesso autenticado e oficina identificada. Nesta etapa, os módulos ainda usam os dados locais deste navegador; a sincronização com o banco será ativada e testada separadamente antes de usar dados reais.</div></section>
+</main>
+</div>
+<div class="modal-back" id="modalBack"><div class="modal"><div class="modal-head"><h2 id="modalTitle">Novo cadastro</h2><button class="x" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
+<script>
+const $=s=>document.querySelector(s);
+const get=(k)=>{const raw=localStorage.getItem('op_'+k);return raw?JSON.parse(raw):[];};
+const put=(k,v)=>{localStorage.setItem('op_'+k,JSON.stringify(v));};
+let page='dashboard';
+
+if(!localStorage.getItem('op_estoque')){
+ put('estoque',[
+  {nome:'Filtro de óleo diesel',codigo:'FOD-001',categoria:'Filtros',fornecedor:'Distribuidora Diesel',custo:'68.5',venda:'95',quantidade:'12',minimo:'4'},
+  {nome:'Filtro separador de água',codigo:'FSA-002',categoria:'Filtros',fornecedor:'Distribuidora Diesel',custo:'92',venda:'128',quantidade:'3',minimo:'5'},
+  {nome:'Óleo motor 15W40 (20L)',codigo:'OLE-015',categoria:'Lubrificantes',fornecedor:'Óleos Brasil',custo:'310',venda:'395',quantidade:'8',minimo:'3'},
+  {nome:'Pastilha de freio caminhão',codigo:'FRE-010',categoria:'Freios',fornecedor:'Freios Pesados',custo:'245',venda:'320',quantidade:'0',minimo:'2'}
+ ]);
+}
+if(!localStorage.getItem('op_movimentacoesEstoque'))put('movimentacoesEstoque',[]);
+if(!localStorage.getItem('op_fornecedores'))put('fornecedores',[]);
+if(!localStorage.getItem('op_compras'))put('compras',[]);
+
+// Inicialização limpa para a versão 1.0.1.
+// Remove somente os dados demonstrativos locais da versão anterior,
+// uma única vez neste navegador. Não altera dados do Supabase.
+if(!localStorage.getItem('op_v101_limpeza_demo')){
+ ['clientes','caminhoes','os','orcamentos','financeiro','estoque','movimentacoesEstoque','fornecedores','compras'].forEach(k=>{
+   localStorage.removeItem('op_'+k);
+ });
+ localStorage.removeItem('op_demo_seed_v1');
+ localStorage.removeItem('op_demo_finance_seed_v1');
+ localStorage.setItem('op_v101_limpeza_demo','1');
+}
+if(!localStorage.getItem('op_clientes'))put('clientes',[]);
+if(!localStorage.getItem('op_caminhoes'))put('caminhoes',[]);
+if(!localStorage.getItem('op_os'))put('os',[]);
+if(!localStorage.getItem('op_orcamentos'))put('orcamentos',[]);
+if(!localStorage.getItem('op_financeiro'))put('financeiro',[]);
+if(!localStorage.getItem('op_estoque'))put('estoque',[]);
+if(!localStorage.getItem('op_movimentacoesEstoque'))put('movimentacoesEstoque',[]);
+if(!localStorage.getItem('op_fornecedores'))put('fornecedores',[]);
+if(!localStorage.getItem('op_compras'))put('compras',[]);
+
+const titles={dashboard:'Visão geral',clientes:'Clientes',caminhoes:'Caminhões',os:'Ordens de serviço',orcamentos:'Orçamentos',financeiro:'Financeiro',estoque:'Estoque e peças',fornecedores:'Fornecedores',compras:'Compras',relatorios:'Relatórios',assistente:'Assistente IA'};
+const money=v=>(Number(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+
+const currentMonthKey=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;};
+const financeMetrics=(monthKey=currentMonthKey())=>{
+ const all=get('financeiro');
+ const month=all.filter(x=>(x.vencimento||'').slice(0,7)===monthKey);
+ const sum=(items)=>items.reduce((t,x)=>t+(Number(x.valor)||0),0);
+ const entradas=month.filter(x=>x.tipo==='Entrada');
+ const saidas=month.filter(x=>x.tipo==='Saída');
+ const recebido=sum(entradas.filter(x=>x.status==='Recebido'));
+ const pago=sum(saidas.filter(x=>x.status==='Pago'));
+ const aReceber=sum(entradas.filter(x=>x.status==='A receber'));
+ const aPagar=sum(saidas.filter(x=>x.status==='A pagar'));
+ return {month,recebido,pago,aReceber,aPagar,resultado:recebido-pago,entradas:sum(entradas),saidas:sum(saidas)};
+};
+const monthLabel=(key)=>{if(!/^\\d{4}-\\d{2}$/.test(key))return key;const [y,m]=key.split('-').map(Number);return new Date(y,m-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'});};
+const financeCashFlow=(monthKey=currentMonthKey())=>{
+ const all=get('financeiro');
+ const settled=all.filter(x=>x.status==='Recebido'||x.status==='Pago');
+ const inMonth=settled.filter(x=>((x.dataPagamento||x.vencimento||'').slice(0,7)===monthKey));
+ const sum=(items)=>items.reduce((t,x)=>t+(Number(x.valor)||0),0);
+ const pending=all.filter(x=>(x.status==='A receber'||x.status==='A pagar')&&(x.vencimento||'').slice(0,7)===monthKey);
+ const today=todayISO();
+ const overdue=all.filter(x=>(x.status==='A receber'||x.status==='A pagar')&&x.vencimento&&x.vencimento<today);
+ const months=[]; const [year,month]=monthKey.split('-').map(Number);
+ for(let offset=5;offset>=0;offset--){const d=new Date(year,month-1-offset,1);const key=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;const rows=settled.filter(x=>((x.dataPagamento||x.vencimento||'').slice(0,7)===key));months.push({key,label:d.toLocaleDateString('pt-BR',{month:'short'}),entrada:sum(rows.filter(x=>x.tipo==='Entrada')),saida:sum(rows.filter(x=>x.tipo==='Saída'))});}
+ const recebido=sum(inMonth.filter(x=>x.tipo==='Entrada')),pago=sum(inMonth.filter(x=>x.tipo==='Saída'));
+ const aReceber=sum(pending.filter(x=>x.tipo==='Entrada')),aPagar=sum(pending.filter(x=>x.tipo==='Saída'));
+ return {recebido,pago,resultado:recebido-pago,aReceber,aPagar,projetado:recebido-pago+aReceber-aPagar,atrasadoReceber:sum(overdue.filter(x=>x.tipo==='Entrada')),atrasadoPagar:sum(overdue.filter(x=>x.tipo==='Saída')),months};
+};
+
+const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
+const osPartsCost=(os)=>Array.isArray(os.pecas)?os.pecas.reduce((s,p)=>s+(Number(p.quantidade)||0)*(Number(p.custoUnitario)||0),0):0;
+const osTotalCost=(os)=>osPartsCost(os)+(Number(os.custoMaoObra)||0)+(Number(os.outrasDespesas)||0);
+const osProfit=(os)=>(Number(os.valor)||0)-osTotalCost(os);
+const monthOf=(os)=>(os.dataOS||'').slice(0,7);
+
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function setPage(p){if(!titles[p])return;page=p;document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===p));$('#crumb').textContent=titles[p];render();}
+$('#nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)setPage(b.dataset.page)});
+function render(){
+ const c=$('#content');
+ if(page==='dashboard'){
+ const cl=get('clientes'),tr=get('caminhoes'),os=get('os'),orc=get('orcamentos'),parts=get('estoque'),fin=get('financeiro');
+ const month=currentMonthKey(), monthOS=os.filter(x=>(x.dataOS||'').slice(0,7)===month);
+ const completed=monthOS.filter(x=>x.status==='Concluída');
+ const revenue=completed.reduce((s,x)=>s+(Number(x.valor)||0),0);
+ const estimatedProfit=completed.reduce((s,x)=>s+osProfit(x),0);
+ const open=os.filter(x=>x.status!=='Concluída');
+ const waiting=orc.filter(x=>x.status==='Aguardando aprovação');
+ const low=parts.filter(x=>(Number(x.quantidade)||0)<=(Number(x.minimo)||0));
+ const cf=financeCashFlow(month);
+ const overdueCount=fin.filter(x=>(x.status==='A receber'||x.status==='A pagar')&&x.vencimento&&x.vencimento<todayISO()).length;
+ const max=Math.max(1,...cf.months.flatMap(x=>[x.entrada,x.saida]));
+ const recent=os.slice(-5).reverse();
+ c.innerHTML=`
+ <div class="heading"><div><h1>Painel gerencial</h1><p>Visão rápida da operação da oficina · ${esc(monthLabel(month))}</p></div><button class="btn" onclick="openForm('os')">＋ Nova ordem de serviço</button></div>
+ <div class="stats">
+  <div class="stat"><div class="stat-top">Faturamento concluído no mês <span class="stat-icon">R$</span></div><strong class="money">${money(revenue)}</strong><small>${completed.length} OS concluída(s) no mês</small></div>
+  <div class="stat"><div class="stat-top">Lucro estimado das OS <span class="stat-icon">↗</span></div><strong class="money ${estimatedProfit>=0?'finance-positive':'finance-negative'}">${money(estimatedProfit)}</strong><small>Valor cobrado menos custos cadastrados</small></div>
+  <div class="stat"><div class="stat-top">Serviços em aberto <span class="stat-icon">⚙</span></div><strong>${open.length}</strong><small>${money(open.reduce((s,x)=>s+(Number(x.valor)||0),0))} em OS não concluídas</small></div>
+  <div class="stat"><div class="stat-top">Orçamentos aguardando <span class="stat-icon">▤</span></div><strong>${waiting.length}</strong><small>${orc.length} orçamento(s) cadastrados</small></div>
+ </div>
+ <div class="stats">
+  <div class="stat"><div class="stat-top">Clientes <span class="stat-icon">♙</span></div><strong>${cl.length}</strong><small>Cadastros na oficina</small></div>
+  <div class="stat"><div class="stat-top">Caminhões <span class="stat-icon">▰</span></div><strong>${tr.length}</strong><small>Veículos cadastrados</small></div>
+  <div class="stat"><div class="stat-top">Peças para repor <span class="stat-icon">⚠</span></div><strong class="${low.length?'finance-negative':''}">${low.length}</strong><small>Itens no mínimo ou abaixo</small></div>
+  <div class="stat"><div class="stat-top">Contas vencidas <span class="stat-icon">◷</span></div><strong class="${overdueCount?'finance-negative':''}">${overdueCount}</strong><small>${money(cf.atrasadoReceber+cf.atrasadoPagar)} em atraso</small></div>
+ </div>
+ <div class="grid2">
+  <div class="panel"><div class="heading" style="margin-bottom:10px"><div><h3 style="margin:0">Movimentação financeira</h3><p>Entradas e saídas efetivamente pagas/recebidas nos últimos seis meses.</p></div><button class="mini" onclick="setPage('financeiro')">Ver financeiro →</button></div>
+   <div style="display:flex;gap:12px;font-size:11px;color:var(--muted);margin-bottom:8px"><span>🟦 Entradas</span><span>🟥 Saídas</span></div>
+   <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end;height:160px;border-bottom:1px solid var(--line);padding:8px 2px 0">${cf.months.map(v=>`<div style="height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:5px"><div style="height:122px;display:flex;align-items:end;gap:3px"><div title="Entradas: ${money(v.entrada)}" style="width:13px;height:${Math.max(3,v.entrada/max*100)}%;background:#3975ed;border-radius:4px 4px 0 0"></div><div title="Saídas: ${money(v.saida)}" style="width:13px;height:${Math.max(3,v.saida/max*100)}%;background:#d36a6a;border-radius:4px 4px 0 0"></div></div><small style="font-size:10px;color:var(--muted)">${esc(v.label)}</small></div>`).join('')}</div>
+   <div class="finance-summary" style="margin:14px 0 0;grid-template-columns:repeat(3,1fr)"><div class="stat"><div class="stat-top">Recebido</div><strong class="finance-positive">${money(cf.recebido)}</strong></div><div class="stat"><div class="stat-top">Pago</div><strong class="finance-negative">${money(cf.pago)}</strong></div><div class="stat"><div class="stat-top">Resultado</div><strong class="${cf.resultado>=0?'finance-positive':'finance-negative'}">${money(cf.resultado)}</strong></div></div>
+  </div>
+  <div class="panel"><h3>Atenção necessária</h3><div class="panel-sub">Itens que podem exigir ação da equipe</div>
+   <div class="activity"><div class="dot" style="background:${overdueCount?'#d36a6a':'#15966a'}"></div><div><b>${overdueCount?overdueCount+' conta(s) vencida(s)':'Nenhuma conta vencida'}</b><small>${money(cf.atrasadoReceber)} a receber · ${money(cf.atrasadoPagar)} a pagar em atraso</small><button class="mini" onclick="setPage('financeiro')">Abrir financeiro →</button></div></div>
+   <div class="activity"><div class="dot" style="background:${low.length?'#d6a13c':'#15966a'}"></div><div><b>${low.length?low.length+' peça(s) precisam de reposição':'Estoque sem alertas de mínimo'}</b><small>${low.slice(0,3).map(x=>esc(x.nome)).join(', ')||'Nenhum item abaixo do mínimo'}</small><button class="mini" onclick="setPage('estoque')">Ver estoque →</button></div></div>
+   <div class="activity"><div class="dot" style="background:${waiting.length?'#d6a13c':'#15966a'}"></div><div><b>${waiting.length} orçamento(s) aguardando aprovação</b><small>Propostas que ainda precisam de retorno do cliente.</small><button class="mini" onclick="setPage('orcamentos')">Ver orçamentos →</button></div></div>
+  </div>
+ </div>
+ <div class="panel" style="margin-top:16px"><div class="heading" style="margin-bottom:12px"><div><h3 style="margin:0">Ordens de serviço recentes</h3><p>Acompanhe os últimos atendimentos registrados.</p></div><button class="mini" onclick="setPage('os')">Todas as OS →</button></div>
+  ${recent.length?tableOS(recent):'<div class="empty"><b>Nenhuma ordem de serviço cadastrada</b>Cadastre a primeira OS para acompanhar a produção.</div>'}
+ </div>
+ <div class="grid3">
+  <div class="panel"><h3>Atalhos</h3><div class="activity"><div class="dot"></div><div><b>Cadastro de cliente</b><small>Proprietários, motoristas e transportadoras.</small><button class="mini" onclick="setPage('clientes')">Abrir clientes →</button></div></div><div class="activity"><div class="dot"></div><div><b>Nova compra</b><small>Registre fornecedor e entrada de peças.</small><button class="mini" onclick="openForm('compras')">Nova compra →</button></div></div></div>
+  <div class="panel"><h3>Resultado operacional</h3><div class="stat-top">OS concluídas neste mês</div><strong style="font-size:27px">${completed.length}</strong><div class="metric-note">Lucro estimado considera somente custos informados nas OS. Custos ausentes podem superestimar o resultado.</div></div>
+  <div class="panel"><h3>Projeção financeira</h3><div class="stat-top">Resultado + contas em aberto no mês</div><strong class="money ${cf.projetado>=0?'finance-positive':'finance-negative'}">${money(cf.projetado)}</strong><div class="metric-note">Projeção baseada nos lançamentos cadastrados, não equivale ao saldo bancário.</div></div>
+ </div>`;
+ return;
+ }
+ if(page==='clientes'){let a=get('clientes');c.innerHTML=listHeader('Clientes','Cadastre proprietários, motoristas e empresas.','＋ Novo cliente')+`<div class="panel">${a.length?`<div class="toolbar"><input class="search" placeholder="Buscar por nome, telefone ou documento..." oninput="filterRows(this,'clientsTable')"></div><div class="table-wrap"><table id="clientsTable"><thead><tr><th>Nome / Empresa</th><th>Telefone</th><th>CPF / CNPJ</th><th>Ações</th></tr></thead><tbody>${a.map((x,i)=>`<tr data-search="${esc((x.nome+' '+x.telefone+' '+x.doc).toLowerCase())}"><td><b>${esc(x.nome)}</b></td><td>${esc(x.telefone||'—')}</td><td>${esc(x.doc||'—')}</td><td>${actions('clientes',i)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty"><b>Nenhum cliente cadastrado</b>Use “Novo cliente” para começar.</div>'}</div>`;return;}
+ if(page==='caminhoes'){let a=get('caminhoes');c.innerHTML=listHeader('Caminhões','Controle os veículos atendidos pela oficina.','＋ Novo caminhão')+`<div class="panel">${a.length?`<div class="toolbar"><input class="search" placeholder="Buscar por placa, modelo ou proprietário..." oninput="filterRows(this,'trucksTable')"></div><div class="table-wrap"><table id="trucksTable"><thead><tr><th>Veículo</th><th>Placa</th><th>Ano</th><th>Proprietário</th><th>KM</th><th>Ações</th></tr></thead><tbody>${a.map((x,i)=>`<tr data-search="${esc((x.modelo+' '+x.placa+' '+x.dono).toLowerCase())}"><td><b>${esc(x.marca)} ${esc(x.modelo)}</b></td><td>${esc(x.placa)}</td><td>${esc(x.ano||'—')}</td><td>${esc(x.dono||'—')}</td><td>${esc(x.km||'—')}</td><td>${actions('caminhoes',i)} <button class="mini" onclick="openTruckHistory(${i})">Ficha</button></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty"><b>Nenhum caminhão cadastrado</b>Cadastre um veículo para acompanhar seu histórico.</div>'}</div>`;return;}
+ if(page==='os'){let a=get('os');c.innerHTML=`<div class="heading"><div><h1>Ordens de serviço</h1><p>Registre diagnóstico, serviço e andamento. OS concluída pode gerar uma conta a receber no Financeiro.</p></div><button class="btn" onclick="openForm('os')">＋ Nova OS</button></div>`+`<div class="panel">${a.length?`<div class="table-wrap"><table><thead><tr><th>Nº</th><th>Cliente</th><th>Caminhão</th><th>Descrição</th><th>Data</th><th>Valor</th><th>Custo</th><th>Lucro</th><th>Status</th><th>Ações</th></tr></thead><tbody>${a.map((x,i)=>`<tr><td><b>#${String(i+1).padStart(4,'0')}</b></td><td>${esc(x.cliente)}</td><td>${esc(x.caminhao)}</td><td>${esc(x.descricao)}</td><td>${x.dataOS?new Date(x.dataOS+'T12:00:00').toLocaleDateString('pt-BR'):'—'}</td><td>${money(x.valor)}</td><td>${money(osTotalCost(x))}</td><td class="${osProfit(x)>=0?'finance-positive':'finance-negative'}"><b>${money(osProfit(x))}</b></td><td>${statusTag(x.status)}</td><td>${actions('os',i)} <button class="mini" onclick="printOS(${i})">Imprimir</button> <button class="mini" onclick="openStockMovement(0,'Uso em OS',${i})">Peças</button> ${x.status==='Concluída'&&!x.financeiroGerado?`<button class="mini" onclick="generateFinanceFromOS(${i})">Gerar cobrança</button>`:x.financeiroGerado?'<small class="finance-positive">Lançado no financeiro</small>':''}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty"><b>Nenhuma ordem de serviço</b>Registre o primeiro atendimento da oficina.</div>'}</div>`;return;}
+
+
+ if(page==='fornecedores'){
+  const a=get('fornecedores');
+  c.innerHTML=`<div class="heading"><div><h1>Fornecedores</h1><p>Cadastro de distribuidores e parceiros de peças.</p></div><button class="btn" onclick="openForm('fornecedores')">＋ Novo fornecedor</button></div><div class="notice">Fornecedores sincronizados com o Supabase. Os registros são separados por oficina e protegidos pelas políticas de acesso.</div><div class="panel">${a.length?`<div class="table-wrap"><table><thead><tr><th>Fornecedor</th><th>Documento</th><th>Telefone</th><th>E-mail</th><th>Contato</th><th>Ações</th></tr></thead><tbody>${a.map((x,i)=>`<tr><td><b>${esc(x.nome)}</b></td><td>${esc(x.documento||'—')}</td><td>${esc(x.telefone||'—')}</td><td>${esc(x.email||'—')}</td><td>${esc(x.contato||'—')}</td><td>${actions('fornecedores',i)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty"><b>Nenhum fornecedor cadastrado</b>Cadastre o primeiro distribuidor para começar.</div>'}</div>`;return;
+ }
+ if(page==='compras'){
+  const a=get('compras');const total=a.reduce((s,x)=>s+(Number(x.total)||0),0);
+  c.innerHTML=`<div class="heading"><div><h1>Compras</h1><p>Registre aquisições de peças e acompanhe o recebimento.</p></div><button class="btn" onclick="openForm('compras')">＋ Nova compra</button></div><div class="notice">Compras sincronizadas com o Supabase. Ao receber uma compra, o sistema atualiza o estoque, registra a movimentação e altera o status em uma única operação. Confira os itens antes de confirmar.</div><div class="stats"><div class="stat"><div class="stat-top">Compras registradas</div><strong>${a.length}</strong></div><div class="stat"><div class="stat-top">Em rascunho</div><strong>${a.filter(x=>x.status==='Rascunho').length}</strong></div><div class="stat"><div class="stat-top">Recebidas</div><strong>${a.filter(x=>x.status==='Recebida').length}</strong></div><div class="stat"><div class="stat-top">Valor registrado</div><strong>${money(total)}</strong></div></div><div class="panel">${a.length?`<div class="table-wrap"><table><thead><tr><th>Data</th><th>Nº</th><th>Fornecedor</th><th>Peça</th><th>Qtd.</th><th>Total</th><th>Status</th><th>Ações</th></tr></thead><tbody>${a.map((x,i)=>`<tr><td>${esc(x.data||'—')}</td><td>${esc(x.numero||'—')}</td><td>${esc(x.fornecedorNome||'—')}</td><td>${esc(x.pecaNome||'—')}</td><td>${Number(x.quantidade)||0}</td><td>${money(x.total)}</td><td>${statusTag(x.status)}</td><td>${x.status==='Rascunho'?`<button class="mini" onclick="receiveLocalPurchase(${i})">Receber compra</button>`:''} ${x.status==='Recebida'&&!x.origemFinanceiroId?`<button class="mini" onclick="generateFinanceFromPurchase(${i})">Gerar conta a pagar</button>`:x.origemFinanceiroId?'<small class="finance-positive">Lançada no financeiro</small>':''} ${actions('compras',i)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty"><b>Nenhuma compra registrada</b>Registre uma compra para acompanhar a entrada de peças.</div>'}</div>`;return;
+ }
+ if(page==='estoque'){
+  const items=get('estoque');
+  const movements=get('movimentacoesEstoque');
+  const totalUnits=items.reduce((s,x)=>s+(Number(x.quantidade)||0),0);
+  const low=items.filter(x=>(Number(x.quantidade)||0)<=(Number(x.minimo)||0));
+  const stockCost=items.reduce((s,x)=>s+(Number(x.quantidade)||0)*(Number(x.custo)||0),0);
+  c.innerHTML=`
+   <div class="heading"><div><h1>Estoque e peças</h1><p>Controle peças, quantidades, custos e movimentações da oficina.</p></div><button class="btn" onclick="openForm('estoque')">＋ Cadastrar peça</button></div>
+   <div class="finance-help"><b>Controle de estoque:</b> entradas aumentam a quantidade; saídas e peças aplicadas em OS reduzem o saldo. O histórico registra cada movimentação. Os itens iniciais são exemplos fictícios.</div>
+   <div class="stats">
+    <div class="stat"><div class="stat-top">Peças cadastradas</div><strong>${items.length}</strong><small>Tipos de produtos</small></div>
+    <div class="stat"><div class="stat-top">Unidades em estoque</div><strong>${totalUnits}</strong><small>Soma das quantidades</small></div>
+    <div class="stat"><div class="stat-top">Abaixo do mínimo</div><strong class="${low.length?'finance-negative':''}">${low.length}</strong><small>Peças que precisam de reposição</small></div>
+    <div class="stat"><div class="stat-top">Valor de custo em estoque</div><strong>${money(stockCost)}</strong><small>Quantidade × custo cadastrado</small></div>
+   </div>
+   <div class="panel" style="margin-bottom:16px">
+    <div class="heading" style="margin-bottom:12px"><div><h3 style="margin:0">Lista de peças</h3><p>Use Entrada e Saída para atualizar o saldo.</p></div><button class="btn secondary" type="button" onclick="exportStockCSV()">Exportar estoque CSV</button></div>
+    ${items.length?`<div class="table-wrap"><table><thead><tr><th>Peça</th><th>Código</th><th>Categoria</th><th>Quantidade</th><th>Mínimo</th><th>Custo unit.</th><th>Venda unit.</th><th>Situação</th><th>Ações</th></tr></thead><tbody>${items.map((x,i)=>{const q=Number(x.quantidade)||0,min=Number(x.minimo)||0;const isLow=q<=min;return `<tr><td><b>${esc(x.nome)}</b><small style="display:block;color:var(--muted);margin-top:4px">${esc(x.fornecedor||'Sem fornecedor')}</small></td><td>${esc(x.codigo||'—')}</td><td>${esc(x.categoria||'—')}</td><td><b>${q}</b></td><td>${min}</td><td>${money(x.custo)}</td><td>${money(x.venda)}</td><td><span class="tag ${isLow?'amber':'green'}">${isLow?'Repor estoque':'Normal'}</span></td><td><div class="actions"><button class="mini" onclick="openStockMovement(${i},'Entrada')">Entrada</button><button class="mini" onclick="openStockMovement(${i},'Saída')">Saída</button><button class="mini" onclick="editItem('estoque',${i})">Editar</button><button class="mini del" onclick="deleteItem('estoque',${i})">Excluir</button></div></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty"><b>Nenhuma peça cadastrada</b>Cadastre as peças utilizadas pela oficina.</div>'}
+   </div>
+   <div class="panel">
+    <h3>Histórico de movimentações</h3><div class="panel-sub">Entradas, saídas e utilização em ordens de serviço.</div>
+    <div class="heading" style="margin:10px 0"><div><p>Consulte entradas, saídas e peças aplicadas em OS.</p></div><button class="btn secondary" type="button" onclick="exportStockMovementsCSV()">Exportar histórico CSV</button></div>
+    ${movements.length?`<div class="table-wrap"><table><thead><tr><th>Data</th><th>Peça</th><th>Movimentação</th><th>Quantidade</th><th>Ordem de serviço</th><th>Observação</th></tr></thead><tbody>${movements.slice().reverse().map(m=>`<tr><td>${m.data?new Date(m.data+'T12:00:00').toLocaleDateString('pt-BR'):'—'}</td><td><b>${esc(m.peca)}</b></td><td><span class="tag ${m.tipo==='Entrada'?'green':'amber'}">${esc(m.tipo)}</span></td><td>${m.tipo==='Entrada'?'+':'−'}${Number(m.quantidade)||0}</td><td>${m.osNumero?'#'+String(m.osNumero).padStart(4,'0'):'—'}</td><td>${esc(m.observacao||'—')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Ainda não há movimentações registradas.</div>'}
+   </div>`;
+  return;
+ }
+
+ if(page==='financeiro'){
+  let a=get('financeiro');
+  let monthKey=$('#finMonthFilter')?.value||currentMonthKey();
+  let m=financeMetrics(monthKey);
+  let monthOptions=[...new Set([currentMonthKey(),...a.map(x=>(x.vencimento||'').slice(0,7)).filter(Boolean)])].sort().reverse();
+  if(!monthOptions.includes(monthKey))monthOptions.unshift(monthKey);
+  let byCategory={};
+  m.month.filter(x=>x.tipo==='Saída'&&x.status==='Pago').forEach(x=>byCategory[x.categoria||'Outros']=(byCategory[x.categoria||'Outros']||0)+(Number(x.valor)||0));
+  let categoryRows=Object.entries(byCategory).sort((x,y)=>y[1]-x[1]);
+  c.innerHTML=`
+   <div class="heading"><div><h1>Financeiro</h1><p>Contas a pagar, receber e fluxo de caixa da oficina.</p></div><button class="btn" onclick="openForm('financeiro')">＋ Novo lançamento</button></div>
+   <div class="finance-help"><b>Como funciona:</b> os indicadores mensais consideram a <b>data de vencimento</b> cadastrada. O resultado é o total recebido menos o total pago no mês. Lançamentos sem vencimento aparecem na lista, mas não entram no resumo mensal. Os exemplos iniciais são fictícios.</div>
+   <div class="finance-filters">
+    <label style="font-size:12px;color:var(--muted);align-self:center">Mês de referência</label>
+    <select id="finMonthFilter" onchange="render()">${monthOptions.map(v=>`<option value="${v}" ${v===monthKey?'selected':''}>${esc(monthLabel(v))}</option>`).join('')}</select>
+   </div>
+   <div class="finance-summary">
+    <div class="stat"><div class="stat-top">Entradas recebidas <span class="stat-icon">↗</span></div><strong class="finance-positive">${money(m.recebido)}</strong><small>Dinheiro que entrou no mês</small></div>
+    <div class="stat"><div class="stat-top">Despesas pagas <span class="stat-icon">↙</span></div><strong class="finance-negative">${money(m.pago)}</strong><small>Dinheiro que saiu no mês</small></div>
+    <div class="stat"><div class="stat-top">Resultado do mês <span class="stat-icon">Σ</span></div><strong class="${m.resultado>=0?'finance-positive':'finance-negative'}">${money(m.resultado)}</strong><small>Recebido menos pago</small></div>
+    <div class="stat"><div class="stat-top">Em aberto <span class="stat-icon">◷</span></div><strong>${money(m.aReceber+m.aPagar)}</strong><small>${money(m.aReceber)} a receber · ${money(m.aPagar)} a pagar</small></div>
+   </div>
+   ${(()=>{const cf=financeCashFlow(monthKey);const max=Math.max(1,...cf.months.flatMap(v=>[v.entrada,v.saida]));return `
+   <div class="panel" style="margin-bottom:16px">
+    <div class="heading" style="margin-bottom:12px"><div><h3 style="margin:0">Fluxo de caixa realizado</h3><p>Considera a data do pagamento ou recebimento.</p></div><span class="tag blue">${esc(monthLabel(monthKey))}</span></div>
+    <div class="finance-summary" style="margin-bottom:12px">
+     <div class="stat"><div class="stat-top">Entrou no caixa</div><strong class="finance-positive">${money(cf.recebido)}</strong><small>Recebimentos confirmados</small></div>
+     <div class="stat"><div class="stat-top">Saiu do caixa</div><strong class="finance-negative">${money(cf.pago)}</strong><small>Pagamentos confirmados</small></div>
+     <div class="stat"><div class="stat-top">Resultado realizado</div><strong class="${cf.resultado>=0?'finance-positive':'finance-negative'}">${money(cf.resultado)}</strong><small>Entradas menos saídas</small></div>
+     <div class="stat"><div class="stat-top">Saldo projetado do mês</div><strong class="${cf.projetado>=0?'finance-positive':'finance-negative'}">${money(cf.projetado)}</strong><small>Resultado + contas em aberto do mês</small></div>
+    </div>
+    <div class="grid2">
+     <div><h3>Movimentação dos últimos 6 meses</h3><div style="display:flex;gap:12px;font-size:11px;color:var(--muted);margin-bottom:8px"><span>🟦 Entradas</span><span>🟥 Saídas</span></div><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px;align-items:end;height:150px;border-bottom:1px solid var(--line);padding:8px 2px 0">${cf.months.map(v=>`<div style="height:100%;display:flex;flex-direction:column;justify-content:end;align-items:center;gap:5px"><div style="height:112px;display:flex;align-items:end;gap:3px"><div title="Entradas: ${money(v.entrada)}" style="width:12px;height:${Math.max(3,v.entrada/max*100)}%;background:#3975ed;border-radius:4px 4px 0 0"></div><div title="Saídas: ${money(v.saida)}" style="width:12px;height:${Math.max(3,v.saida/max*100)}%;background:#d36a6a;border-radius:4px 4px 0 0"></div></div><small style="font-size:10px;color:var(--muted)">${esc(v.label)}</small></div>`).join('')}</div></div>
+     <div><h3>Contas vencidas</h3><div class="statusline"><span style="width:115px">A receber</span><div class="track"><div class="fill" style="width:${cf.atrasadoReceber+cf.atrasadoPagar?(cf.atrasadoReceber/(cf.atrasadoReceber+cf.atrasadoPagar))*100:0}%;background:#3975ed"></div></div><b>${money(cf.atrasadoReceber)}</b></div><div class="statusline"><span style="width:115px">A pagar</span><div class="track"><div class="fill" style="width:${cf.atrasadoReceber+cf.atrasadoPagar?(cf.atrasadoPagar/(cf.atrasadoReceber+cf.atrasadoPagar))*100:0}%;background:#d6a13c"></div></div><b>${money(cf.atrasadoPagar)}</b></div><div class="metric-note">Contas pendentes com vencimento anterior a hoje, em todos os períodos.</div><div class="finance-help" style="margin-top:14px;margin-bottom:0">O saldo projetado considera somente os lançamentos cadastrados. Para calcular o saldo bancário disponível, será necessário informar um saldo inicial.</div></div>
+    </div>
+   </div>`})()}
+
+   <div class="grid2" style="margin-bottom:16px">
+    <div class="panel"><h3>Despesas pagas por categoria</h3><div class="panel-sub">${esc(monthLabel(monthKey))}</div>
+     ${categoryRows.length?categoryRows.map(([cat,val])=>`<div class="statusline"><span style="width:115px">${esc(cat)}</span><div class="track"><div class="fill" style="width:${m.pago?val/m.pago*100:0}%;background:#d36a6a"></div></div><b>${money(val)}</b></div>`).join(''):'<div class="empty">Nenhuma despesa paga neste mês.</div>'}
+    </div>
+    <div class="panel"><h3>Contas pendentes</h3><div class="statusline"><span style="width:105px">A receber</span><div class="track"><div class="fill" style="width:${m.aReceber+m.aPagar?(m.aReceber/(m.aReceber+m.aPagar))*100:0}%;background:#3975ed"></div></div><b>${money(m.aReceber)}</b></div><div class="statusline"><span style="width:105px">A pagar</span><div class="track"><div class="fill" style="width:${m.aReceber+m.aPagar?(m.aPagar/(m.aReceber+m.aPagar))*100:0}%;background:#d6a13c"></div></div><b>${money(m.aPagar)}</b></div><div class="metric-note">Valores pendentes com vencimento no mês selecionado.</div></div>
+   </div>
+   <div class="panel">
+    <div class="heading" style="margin-bottom:14px"><div><h3 style="margin:0">Lançamentos financeiros</h3><p>Entradas e saídas registradas pela oficina.</p></div><button class="btn secondary" type="button" onclick="exportFinanceCSV()">Exportar CSV</button></div>
+    <div class="finance-filters">
+     <select id="finTypeFilter" onchange="filterFinance()"><option value="">Todos os tipos</option><option>Entrada</option><option>Saída</option></select>
+     <select id="finStatusFilter" onchange="filterFinance()"><option value="">Todos os status</option><option>Recebido</option><option>A receber</option><option>Pago</option><option>A pagar</option></select>
+     <input class="search" id="finSearch" placeholder="Buscar descrição ou categoria..." oninput="filterFinance()">
+    </div>
+    ${a.length?`<div class="table-wrap"><table id="financeTable"><thead><tr><th>Tipo</th><th>Descrição</th><th>Categoria</th><th>Vencimento</th><th>Valor</th><th>Status</th><th>Ações</th></tr></thead><tbody>${a.map((x,i)=>`<tr data-search="${esc((x.descricao+' '+x.categoria+' '+x.tipo+' '+x.status).toLowerCase())}" data-type="${esc(x.tipo)}" data-status="${esc(x.status)}"><td><span class="tag ${x.tipo==='Entrada'?'green':'amber'}">${esc(x.tipo)}</span></td><td><b>${esc(x.descricao)}</b><small style="display:block;color:var(--muted);margin-top:4px">${esc(x.forma||'')}</small></td><td>${esc(x.categoria||'—')}</td><td>${x.vencimento?new Date(x.vencimento+'T12:00:00').toLocaleDateString('pt-BR'):'—'}</td><td><b class="${x.tipo==='Entrada'?'finance-positive':'finance-negative'}">${money(x.valor)}</b></td><td>${statusTag(x.status)}</td><td>${(x.status==='A pagar'||x.status==='A receber')?`<button class="mini" onclick="settleFinanceEntry(${i})">${x.status==='A pagar'?'Marcar como pago':'Marcar como recebido'}</button>`:''} ${actions('financeiro',i)}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty"><b>Nenhum lançamento financeiro</b>Use “Novo lançamento” para registrar uma entrada ou despesa.</div>'}
+   </div>`;
+  return;
+ }
+ if(page==='orcamentos'){let a=get('orcamentos');const total=a.reduce((s,x)=>s+(Number(x.valor)||0),0);c.innerHTML=`<div class="heading"><div><h1>Orçamentos</h1><p>Propostas de peças e serviços da oficina.</p></div><button class="btn" onclick="openForm('orcamentos')">＋ Novo orçamento</button></div><div class="finance-summary"><div class="stat"><div class="stat-top">Orçamentos</div><strong>${a.length}</strong></div><div class="stat"><div class="stat-top">Valor total</div><strong>${money(total)}</strong></div><div class="stat"><div class="stat-top">Aguardando aprovação</div><strong>${a.filter(x=>x.status==='Aguardando aprovação').length}</strong></div><div class="stat"><div class="stat-top">Aprovados</div><strong>${a.filter(x=>x.status==='Aprovado').length}</strong></div></div><div class="panel">${a.length?`<div class="table-wrap"><table><thead><tr><th>Nº</th><th>Emissão</th><th>Cliente</th><th>Caminhão</th><th>Itens</th><th>Valor</th><th>Status</th><th>Ações</th></tr></thead><tbody>${a.map((x,i)=>`<tr><td><b>${esc(x.numero||('#'+String(i+1).padStart(4,'0')))}</b></td><td>${x.dataEmissao?new Date(x.dataEmissao+'T12:00:00').toLocaleDateString('pt-BR'):'—'}</td><td>${esc(x.cliente||'—')}</td><td>${esc(x.caminhao||'—')}</td><td>${(x.itens||[]).length}</td><td><b>${money(x.valor)}</b></td><td>${statusTag(x.status)}</td><td><div class="actions">${x.osId?`<span class="mini" style="color:#16834a">OS criada</span>`:(x.status==='Aprovado'?`<button class="mini" onclick="createOSFromBudget(${i})">Gerar OS</button>`:'')}<button class="mini" onclick="printBudget(${i})">Imprimir</button><button class="mini" onclick="editItem('orcamentos',${i})">Editar</button><button class="mini del" onclick="deleteItem('orcamentos',${i})">Excluir</button></div></td></tr>`).join('')}</tbody></table></div>`:'<div class="empty"><b>Nenhum orçamento criado</b>Crie uma proposta para um cliente.</div>'}</div>`;}
+
+ if(page==='assistente'){
+  c.innerHTML=`<div class="heading"><div><h1>Assistente técnico IA</h1><p>Apoio à análise de sintomas em caminhões e veículos pesados.</p></div></div>
+   <div class="grid2">
+    <div class="panel">
+     <h3>Descreva o problema</h3>
+     <div class="field"><label>Veículo / conjunto</label><input id="aiVehicle" placeholder="Ex.: Volvo FH 540, motor D13"></div>
+     <div class="field"><label>Sistema envolvido</label><select id="aiSystem"><option value="">Não sei / não identificado</option><option>Motor</option><option>Arrefecimento</option><option>Lubrificação</option><option>Combustível / injeção</option><option>Transmissão / embreagem</option><option>Freios / pneumático</option><option>Elétrica / eletrônica</option><option>Suspensão / direção</option><option>Admissão / turbo</option><option>Outro</option></select></div>
+     <div class="field"><label>Sintomas e condições observadas *</label><textarea id="aiSymptoms" rows="6" placeholder="Descreva ruídos, vazamentos, fumaça, luzes no painel, quando acontece, temperatura, perda de potência e o que já foi verificado..."></textarea></div>
+     <div class="field"><label>Códigos de falha (se houver)</label><input id="aiCodes" placeholder="Ex.: códigos lidos no scanner"></div>
+     <div class="field"><label>Verificações já realizadas</label><textarea id="aiChecks" rows="3" placeholder="Informe medições, peças verificadas e resultados."></textarea></div>
+     <button class="btn" id="aiAnalyzeBtn" type="button" onclick="analyzeWorkshopCase()">Analisar caso</button>
+     <p class="notice">O assistente oferece hipóteses e uma sequência de verificações. Confirme sempre com documentação técnica, medições e procedimentos do fabricante.</p>
+    </div>
+    <div class="panel" id="aiResultPanel"><h3>Análise técnica</h3><div class="empty">Preencha os sintomas para solicitar uma análise. A resposta aparecerá aqui.</div></div>
+   </div>
+   <div class="panel" style="margin-top:16px"><h3>Como usar com segurança</h3><p>Não execute testes perigosos, não trabalhe sob veículo sem apoio apropriado e não substitua componentes apenas com base em uma hipótese gerada por IA. Em sistemas de freio, direção, suspensão, combustível de alta pressão e componentes quentes ou energizados, siga os procedimentos profissionais e do fabricante.</p></div>`;
+  return;
+ }
+ if(page==='relatorios'){
+  const osList=get('os');
+  const monthKey=$('#reportMonth')?.value||currentMonthKey();
+  const monthOS=osList.filter(x=>monthOf(x)===monthKey);
+  const completed=monthOS.filter(x=>x.status==='Concluída');
+  const billed=completed.reduce((s,x)=>s+(Number(x.valor)||0),0);
+  const costs=completed.reduce((s,x)=>s+osTotalCost(x),0);
+  const profit=billed-costs;
+  const topClients={};
+  completed.forEach(x=>topClients[x.cliente||'Não informado']=(topClients[x.cliente||'Não informado']||0)+(Number(x.valor)||0));
+  const clientRows=Object.entries(topClients).sort((a,b)=>b[1]-a[1]);
+  const lowStock=get('estoque').filter(x=>(Number(x.quantidade)||0)<=(Number(x.minimo)||0));
+  const budgetList=get('orcamentos');
+  const monthBudgets=budgetList.filter(x=>(x.dataEmissao||'').slice(0,7)===monthKey);
+  const approvedBudgets=monthBudgets.filter(x=>x.status==='Aprovado');
+  const convertedBudgets=monthBudgets.filter(x=>!!x.osId);
+  const budgetValue=monthBudgets.reduce((sum,x)=>sum+(Number(x.valor)||0),0);
+  const approvedValue=approvedBudgets.reduce((sum,x)=>sum+(Number(x.valor)||0),0);
+  const months=[...new Set([currentMonthKey(),...osList.map(monthOf).filter(Boolean)])].sort().reverse();
+  if(!months.includes(monthKey))months.unshift(monthKey);
+  c.innerHTML=`<div class="heading"><div><h1>Relatórios gerenciais</h1><p>Indicadores de serviços concluídos, custos, lucro e estoque.</p></div><button class="btn secondary" onclick="window.print()">Imprimir relatório</button></div>
+   <div class="finance-filters"><label style="font-size:12px;color:var(--muted)">Mês de referência</label><select id="reportMonth" onchange="render()">${months.map(v=>`<option value="${v}" ${v===monthKey?'selected':''}>${esc(monthLabel(v))}</option>`).join('')}</select></div>
+   <div class="finance-summary">
+    <div class="stat"><small>OS concluídas</small><strong>${completed.length}</strong><small>No mês selecionado</small></div>
+    <div class="stat"><small>Valor dos serviços</small><strong>${money(billed)}</strong><small>Total cobrado nas OS concluídas</small></div>
+    <div class="stat"><small>Custo apurado</small><strong>${money(costs)}</strong><small>Peças + mão de obra + outras despesas</small></div>
+    <div class="stat"><small>Lucro estimado</small><strong class="${profit>=0?'finance-positive':'finance-negative'}">${money(profit)}</strong><small>Valor cobrado menos custos informados</small></div>
+   </div>
+   <div class="finance-summary" style="margin-top:14px">
+    <div class="stat"><small>Orçamentos emitidos</small><strong>${monthBudgets.length}</strong><small>No mês selecionado</small></div>
+    <div class="stat"><small>Valor orçado</small><strong>${money(budgetValue)}</strong><small>Somatório das propostas</small></div>
+    <div class="stat"><small>Orçamentos aprovados</small><strong>${approvedBudgets.length}</strong><small>${money(approvedValue)} aprovados</small></div>
+    <div class="stat"><small>Convertidos em OS</small><strong>${convertedBudgets.length}</strong><small>Com OS vinculada</small></div>
+   </div>
+   <div class="grid2" style="margin-bottom:16px">
+    <div class="panel"><h3>Serviços por cliente</h3><div class="panel-sub">Valores das OS concluídas no mês.</div>${clientRows.length?clientRows.map(([name,val])=>`<div class="statusline"><span style="width:125px">${esc(name)}</span><div class="track"><div class="fill" style="width:${billed?val/billed*100:0}%"></div></div><b>${money(val)}</b></div>`).join(''):'<div class="empty">Sem OS concluídas neste mês.</div>'}</div>
+    <div class="panel"><h3>Atenção ao estoque</h3><div class="panel-sub">Peças no mínimo ou abaixo dele.</div>${lowStock.length?lowStock.map(x=>`<div class="statusline"><span style="width:140px">${esc(x.nome)}</span><div class="track"><div class="fill" style="width:${Number(x.minimo)?Math.min(100,Number(x.quantidade)/Number(x.minimo)*100):0}%"></div></div><b>${Number(x.quantidade)||0} / ${Number(x.minimo)||0}</b></div>`).join(''):'<div class="empty">Nenhuma peça no limite mínimo.</div>'}</div>
+   </div>
+   <div class="panel"><h3>Detalhamento de rentabilidade por OS</h3><div class="panel-sub">O lucro é uma estimativa baseada nos custos preenchidos e nas peças registradas.</div>
+    ${completed.length?`<div class="table-wrap"><table><thead><tr><th>OS</th><th>Cliente</th><th>Caminhão</th><th>Valor</th><th>Peças</th><th>Mão de obra</th><th>Outras despesas</th><th>Lucro</th></tr></thead><tbody>${completed.map(x=>{const idx=osList.indexOf(x);return `<tr><td>#${String(idx+1).padStart(4,'0')}</td><td>${esc(x.cliente)}</td><td>${esc(x.caminhao||'—')}</td><td>${money(x.valor)}</td><td>${money(osPartsCost(x))}</td><td>${money(x.custoMaoObra)}</td><td>${money(x.outrasDespesas)}</td><td class="${osProfit(x)>=0?'finance-positive':'finance-negative'}"><b>${money(osProfit(x))}</b></td></tr>`}).join('')}</tbody></table></div>`:'<div class="empty">Não há ordens concluídas para este mês.</div>'}
+   </div>`;
+  return;
+ }
+
+}
+function addBudgetItem(){const host=document.getElementById('budgetItems');if(!host)return;const row=document.createElement('div');row.className='budget-item-row';row.style.cssText='display:grid;grid-template-columns:100px 1fr 85px 105px 30px;gap:6px;margin:7px 0';row.innerHTML=`<select name="item_tipo"><option value="Peca">Peça</option><option value="Servico">Serviço</option></select><input name="item_descricao" required placeholder="Descrição"><input name="item_quantidade" type="number" min="0.01" step="0.01" value="1"><input name="item_valor" type="number" min="0" step="0.01" value="0"><button type="button" class="mini del">×</button>`;row.querySelector('button').addEventListener('click',()=>row.remove());host.appendChild(row)}
+function listHeader(h,p,b){return `<div class="heading"><div><h1>${h}</h1><p>${p}</p></div><button class="btn" onclick="openForm('${page}')">${b}</button></div>`}
+function actions(k,i){return `<div class="actions"><button class="mini" onclick="editItem('${k}',${i})">Editar</button><button class="mini del" onclick="deleteItem('${k}',${i})">Excluir</button></div>`}
+function statusTag(s){let cls=s==='Concluída'||s==='Aprovado'?'green':s==='Aguardando aprovação'?'amber':'blue';return `<span class="tag ${cls}">${esc(s||'Aberta')}</span>`}
+function tableOS(a){return `<div class="table-wrap"><table><thead><tr><th>Cliente</th><th>Veículo</th><th>Serviço</th><th>Status</th></tr></thead><tbody>${a.map(x=>`<tr><td>${esc(x.cliente)}</td><td>${esc(x.caminhao)}</td><td>${esc(x.descricao)}</td><td>${statusTag(x.status)}</td></tr>`).join('')}</tbody></table></div>`}
+function filterRows(input,id){let q=input.value.toLowerCase();document.querySelectorAll('#'+id+' tbody tr').forEach(r=>r.style.display=r.dataset.search.includes(q)?'':'none')}
+function openForm(kind,index=null){let data=index===null?{}:get(kind)[index];let labels={clientes:'Novo cliente',caminhoes:'Novo caminhão',os:'Nova ordem de serviço',orcamentos:'Novo orçamento',financeiro:'Novo lançamento financeiro',estoque:'Cadastrar peça',movEstoque:'Movimentar estoque',fornecedores:'Novo fornecedor',compras:'Nova compra'};$('#modalTitle').textContent=(index===null?labels[kind]:'Editar registro');let clients=get('clientes').map(x=>`<option ${data.cliente===x.nome?'selected':''}>${esc(x.nome)}</option>`).join('');let trucks=get('caminhoes').map(x=>`<option ${data.caminhao===x.placa?'selected':''}>${esc(x.placa)}</option>`).join('');let fields='';
+ if(kind==='fornecedores')fields=`<div class="field full"><label>Nome / Razão social *</label><input name="nome" required value="${esc(data.nome||'')}"></div><div class="field"><label>CPF / CNPJ</label><input name="documento" value="${esc(data.documento||'')}"></div><div class="field"><label>Telefone / WhatsApp</label><input name="telefone" value="${esc(data.telefone||'')}"></div><div class="field"><label>E-mail</label><input name="email" type="email" value="${esc(data.email||'')}"></div><div class="field"><label>Contato</label><input name="contato" value="${esc(data.contato||'')}"></div><div class="field full"><label>Observações</label><textarea name="observacoes">${esc(data.observacoes||'')}</textarea></div>`;
+ if(kind==='compras')fields=`<div class="field"><label>Fornecedor *</label><select name="fornecedorId" required><option value="">Selecione</option>${get('fornecedores').map((x,i)=>`<option value="${esc(x.id)}" ${String(data.fornecedorId)===String(x.id)?'selected':''}>${esc(x.nome)}</option>`).join('')}</select></div><div class="field"><label>Data da compra *</label><input name="data" type="date" required value="${esc(data.data||todayISO())}"></div><div class="field"><label>Número / Nota</label><input name="numero" value="${esc(data.numero||'')}"></div><div class="field"><label>Peça *</label><select name="pecaIndex" required><option value="">Selecione</option>${get('estoque').map((x,i)=>`<option value="${esc(x.id)}" ${String(data.itens?.[0]?.pecaId||data.pecaId||'')===String(x.id)?'selected':''}>${esc(x.nome)} (${esc(x.codigo||'sem código')})</option>`).join('')}</select></div><div class="field"><label>Quantidade *</label><input name="quantidade" type="number" min="1" step="1" required value="${esc(data.quantidade||1)}"></div><div class="field"><label>Custo unitário (R$) *</label><input name="custoUnitario" type="number" min="0" step="0.01" required value="${esc(data.custoUnitario||'')}"></div><div class="field full"><label>Observações</label><textarea name="observacoes">${esc(data.observacoes||'')}</textarea></div>`;
+ if(kind==='clientes')fields=`<div class="field full"><label>Nome ou razão social *</label><input name="nome" required value="${esc(data.nome||'')}" placeholder="Ex.: Transportadora São João"></div><div class="field"><label>Telefone / WhatsApp</label><input name="telefone" value="${esc(data.telefone||'')}" placeholder="(00) 00000-0000"></div><div class="field"><label>CPF / CNPJ</label><input name="doc" value="${esc(data.doc||'')}"></div><div class="field full"><label>E-mail</label><input name="email" type="email" value="${esc(data.email||'')}"></div>`;
+ if(kind==='caminhoes')fields=`<div class="field"><label>Proprietário / empresa</label><select name="dono"><option value="">Selecione</option>${get('clientes').map(x=>`<option ${data.dono===x.nome?'selected':''}>${esc(x.nome)}</option>`).join('')}</select></div><div class="field"><label>Placa *</label><input name="placa" required value="${esc(data.placa||'')}" placeholder="ABC1D23"></div><div class="field"><label>Marca</label><input name="marca" value="${esc(data.marca||'')}" placeholder="Volvo, Scania, Mercedes..."></div><div class="field"><label>Modelo</label><input name="modelo" value="${esc(data.modelo||'')}" placeholder="FH 540, R450..."></div><div class="field"><label>Ano</label><input name="ano" type="number" value="${esc(data.ano||'')}"></div><div class="field"><label>Quilometragem</label><input name="km" value="${esc(data.km||'')}" placeholder="Ex.: 450000"></div>`;
+
+
+ if(kind==='estoque')fields=`<div class="field full"><label>Nome da peça *</label><input name="nome" required value="${esc(data.nome||'')}" placeholder="Ex.: Filtro de óleo diesel"></div><div class="field"><label>Código / SKU</label><input name="codigo" value="${esc(data.codigo||'')}" placeholder="Ex.: FOD-001"></div><div class="field"><label>Categoria</label><select name="categoria">${['Filtros','Freios','Motor','Transmissão','Suspensão','Elétrica','Lubrificantes','Pneus','Outros'].map(v=>`<option ${data.categoria===v?'selected':''}>${v}</option>`).join('')}</select></div><div class="field full"><label>Fornecedor</label><input name="fornecedor" value="${esc(data.fornecedor||'')}"></div><div class="field"><label>Custo unitário (R$)</label><input name="custo" type="number" min="0" step="0.01" value="${esc(data.custo||'')}"></div><div class="field"><label>Preço de venda (R$)</label><input name="venda" type="number" min="0" step="0.01" value="${esc(data.venda||'')}"></div><div class="field"><label>Quantidade inicial</label><input name="quantidade" type="number" min="0" step="1" value="${esc(data.quantidade??'0')}" ${data.nome?'disabled':''}><small style="color:var(--muted)">Na edição, altere o saldo pelas movimentações.</small></div><div class="field"><label>Estoque mínimo</label><input name="minimo" type="number" min="0" step="1" value="${esc(data.minimo??'0')}"></div>`;
+ if(kind==='movEstoque'){
+  const stock=get('estoque');
+  const osList=get('os');
+  const chosen=Number(data.itemIndex??0);
+  const chosenType=data.tipo||'Entrada';
+  fields=`<div class="field full"><label>Peça *</label><select name="itemIndex" required>${stock.map((x,i)=>`<option value="${i}" ${i===chosen?'selected':''}>${esc(x.nome)} — saldo: ${Number(x.quantidade)||0}</option>`).join('')}</select></div><div class="field"><label>Tipo de movimentação *</label><select name="tipo" id="stockMoveType" onchange="toggleStockOSField()"><option ${chosenType==='Entrada'?'selected':''}>Entrada</option><option ${chosenType==='Saída'?'selected':''}>Saída</option><option ${chosenType==='Uso em OS'?'selected':''}>Uso em OS</option></select></div><div class="field"><label>Quantidade *</label><input name="quantidade" type="number" min="1" step="1" required value="1"></div><div class="field full" id="stockOSField" style="display:${chosenType==='Uso em OS'?'block':'none'}"><label>Ordem de serviço *</label><select name="osIndex"><option value="">Selecione a OS</option>${osList.map((x,i)=>`<option value="${i}">#${String(i+1).padStart(4,'0')} — ${esc(x.cliente)} — ${esc(x.descricao)}</option>`).join('')}</select></div><div class="field full"><label>Observação</label><input name="observacao" placeholder="Ex.: compra, ajuste de inventário ou peça aplicada"></div>`;
+ }
+
+ if(kind==='financeiro')fields=`<div class="field"><label>Tipo de lançamento *</label><select name="tipo" id="finFormType" required onchange="updateFinanceFormStatus()"><option ${data.tipo==='Entrada'?'selected':''}>Entrada</option><option ${data.tipo==='Saída'?'selected':''}>Saída</option></select></div><div class="field"><label>Categoria *</label><select name="categoria" required>${['Serviço','Peças','Mão de obra','Aluguel','Energia','Água','Combustível','Impostos','Salários','Manutenção','Outros'].map(v=>`<option ${data.categoria===v?'selected':''}>${v}</option>`).join('')}</select></div><div class="field full"><label>Descrição *</label><input name="descricao" required value="${esc(data.descricao||'')}" placeholder="Ex.: compra de peças, serviço recebido..."></div><div class="field"><label>Valor (R$) *</label><input name="valor" type="number" min="0.01" step="0.01" required value="${esc(data.valor||'')}"></div><div class="field"><label>Vencimento</label><input name="vencimento" type="date" value="${esc(data.vencimento||'')}"></div><div class="field"><label>Status *</label><select name="status" id="finFormStatus" required><option>${data.status|| (data.tipo==='Entrada'?'Recebido':'Pago')}</option><option>${data.tipo==='Entrada'?'A receber':'A pagar'}</option></select></div><div class="field"><label>Forma de pagamento</label><select name="forma"><option value="">Selecione</option>${['Pix','Dinheiro','Cartão','Boleto','Transferência','Outro'].map(v=>`<option ${data.forma===v?'selected':''}>${v}</option>`).join('')}</select></div>`;
+ if(kind==='orcamentos'){const its=Array.isArray(data.itens)?data.itens:[];fields=`<div class="field"><label>Cliente *</label><select name="cliente_id" required><option value="">Selecione</option>${get('clientes').map(x=>`<option value="${esc(x.id||'')}" ${data.cliente_id===x.id?'selected':''}>${esc(x.nome)}</option>`).join('')}</select></div><div class="field"><label>Caminhão</label><select name="caminhao_id"><option value="">Não vincular</option>${get('caminhoes').map(x=>`<option value="${esc(x.id||'')}" ${data.caminhao_id===x.id?'selected':''}>${esc(x.placa)} — ${esc(x.modelo||'')}</option>`).join('')}</select></div><div class="field"><label>Emissão</label><input name="dataEmissao" type="date" value="${esc(data.dataEmissao||todayISO())}"></div><div class="field"><label>Validade</label><input name="dataValidade" type="date" value="${esc(data.dataValidade||'')}"></div><div class="field"><label>Status</label><select name="status">${['Rascunho','Aguardando aprovação','Aprovado','Recusado'].map(v=>`<option ${data.status===v?'selected':''}>${v}</option>`).join('')}</select></div><div class="field full"><label>Observações</label><textarea name="observacoes">${esc(data.observacoes||'')}</textarea></div><div class="field full"><label>Itens</label><div id="budgetItems">${its.map(it=>`<div class="budget-item-row" style="display:grid;grid-template-columns:100px 1fr 85px 105px 30px;gap:6px;margin:7px 0"><select name="item_tipo"><option value="Peca" ${it.tipo==='Peca'?'selected':''}>Peça</option><option value="Servico" ${it.tipo==='Servico'?'selected':''}>Serviço</option></select><input name="item_descricao" required placeholder="Descrição" value="${esc(it.descricao||'')}"><input name="item_quantidade" type="number" min="0.01" step="0.01" value="${esc(it.quantidade??1)}"><input name="item_valor" type="number" min="0" step="0.01" value="${esc(it.valorUnitario??0)}"><button type="button" class="mini del" onclick="this.closest('.budget-item-row').remove()">×</button></div>`).join('')}</div><button type="button" class="btn secondary" onclick="addBudgetItem()">＋ Adicionar item</button><p class="notice">O total é calculado pela quantidade multiplicada pelo valor unitário.</p></div>`;if(!its.length)setTimeout(()=>{if(!document.querySelector('#budgetItems .budget-item-row'))addBudgetItem()},0)}if(kind==='os')fields=`<div class="field"><label>Cliente *</label><select name="cliente" required><option value="">Selecione</option>${clients}</select></div><div class="field"><label>Placa do caminhão</label><select name="caminhao"><option value="">Selecione</option>${trucks}</select></div><div class="field full"><label>Descrição do serviço *</label><textarea name="descricao" required placeholder="Descreva o problema ou serviço solicitado...">${esc(data.descricao||'')}</textarea></div><div class="field full"><label>Diagnóstico</label><textarea name="diagnostico" placeholder="Relate a avaliação técnica e a causa identificada...">${esc(data.diagnostico||'')}</textarea></div><div class="field full"><label>Serviço realizado</label><textarea name="servicoRealizado" placeholder="Descreva o que foi executado na oficina...">${esc(data.servicoRealizado||'')}</textarea></div><div class="field"><label>Data do atendimento</label><input name="dataOS" type="date" value="${esc(data.dataOS||todayISO())}"></div><div class="field"><label>Quilometragem no atendimento</label><input name="kmAtendimento" type="number" min="0" step="1" value="${esc(data.kmAtendimento||'')}" placeholder="Ex.: 450000"></div><div class="field"><label>Valor cobrado (R$)</label><input name="valor" type="number" min="0" step="0.01" value="${esc(data.valor||'')}"></div><div class="field"><label>Custo da mão de obra (R$)</label><input name="custoMaoObra" type="number" min="0" step="0.01" value="${esc(data.custoMaoObra||'')}"></div><div class="field"><label>Outras despesas (R$)</label><input name="outrasDespesas" type="number" min="0" step="0.01" value="${esc(data.outrasDespesas||'')}"></div><div class="field"><label>Status</label><select name="status">${(kind==='os'?['Aberta','Em andamento','Aguardando aprovação','Concluída']:['Rascunho','Aguardando aprovação','Aprovado','Recusado']).map(s=>`<option ${data.status===s?'selected':''}>${s}</option>`).join('')}</select></div>`;
+ $('#modalBody').innerHTML=`<form id="dataForm" novalidate><div class="formgrid">${fields}</div><div class="modal-actions"><button type="button" class="btn secondary" onclick="closeModal()">Cancelar</button><button class="btn" type="button" onclick="saveCurrentForm('${kind}',${index===null?'null':index})">Salvar</button></div></form>`;
+
+ window.currentFormKind = kind;
+ window.currentFormIndex = index;
+ $('#modalBack').style.display='flex';
+ if(kind==='financeiro')updateFinanceFormStatus();
+}
+
+function saveCurrentForm(kind,index){
+ const form=$('#dataForm');
+ if(!form){alert('Não encontrei o formulário aberto. Feche e tente novamente.');return;}
+ try{
+  const obj=Object.fromEntries(new FormData(form).entries());
+  const required = kind==='fornecedores' ? [['nome','Nome do fornecedor']]
+   : kind==='compras' ? [['fornecedorId','Fornecedor'],['data','Data'],['pecaIndex','Peça'],['quantidade','Quantidade'],['custoUnitario','Custo unitário']]
+   : kind==='financeiro'
+   ? [['tipo','Tipo de lançamento'],['categoria','Categoria'],['descricao','Descrição'],['valor','Valor'],['status','Status']]
+   : kind==='estoque' ? [['nome','Nome da peça']]
+   : kind==='movEstoque' ? [['itemIndex','Peça'],['tipo','Tipo de movimentação'],['quantidade','Quantidade']]
+   : kind==='clientes' ? [['nome','Nome']]
+   : kind==='caminhoes' ? [['placa','Placa']]
+   : [['cliente','Cliente'],['descricao','Descrição']];
+  for(const [field,label] of required){
+   if(!String(obj[field]||'').trim()){
+    alert('Preencha o campo obrigatório: '+label+'.');
+    form.elements[field]?.focus();
+    return;
+   }
+  }
+  if(kind==='compras'){
+   const suppliers=get('fornecedores'), parts=get('estoque');
+   const fi=Number(obj.fornecedorId), pi=Number(obj.pecaIndex), qty=Number(obj.quantidade), cost=Number(obj.custoUnitario);
+   if(!suppliers[fi]||!parts[pi]){alert('Cadastre um fornecedor e uma peça válida antes da compra.');return;}
+   if(!Number.isInteger(qty)||qty<=0||!Number.isFinite(cost)||cost<0){alert('Informe quantidade inteira positiva e custo válido.');return;}
+   obj.fornecedorNome=suppliers[fi].nome;obj.pecaNome=parts[pi].nome;obj.quantidade=qty;obj.custoUnitario=cost;obj.total=qty*cost;obj.status='Rascunho';
+  }
+  if(kind==='os'){
+   for(const field of ['valor','custoMaoObra','outrasDespesas','kmAtendimento']){
+    const n=Number(obj[field]||0);
+    if(n<0||!Number.isFinite(n)){alert('Valores e quilometragem não podem ser negativos.');form.elements[field]?.focus();return;}
+   }
+   if(!obj.dataOS)obj.dataOS=todayISO();
+  }
+  if(kind==='financeiro'){
+   const amount=Number(String(obj.valor).replace(',','.'));
+   if(!Number.isFinite(amount)||amount<=0){alert('Informe um valor maior que zero.');form.elements.valor?.focus();return;}
+   obj.valor=String(amount);
+   obj.tipo=obj.tipo==='Saída'?'Saída':'Entrada';
+   const allowed=obj.tipo==='Entrada'?['Recebido','A receber']:['Pago','A pagar'];
+   if(!allowed.includes(obj.status))obj.status=allowed[0];
+  }
+  if(kind==='estoque'){
+   const qty=Number(obj.quantidade)||0;
+   const min=Number(obj.minimo)||0;
+   if(qty<0||min<0){alert('Quantidade e estoque mínimo não podem ser negativos.');return;}
+   obj.custo=String(Math.max(0,Number(obj.custo)||0));
+   obj.venda=String(Math.max(0,Number(obj.venda)||0));
+   if(index!==null){
+    const existing=get('estoque')[index];
+    obj.quantidade=existing?.quantidade??'0';
+   }else obj.quantidade=String(qty);
+  }
+  if(kind==='movEstoque'){
+   const items=get('estoque');
+   const itemIndex=Number(obj.itemIndex);
+   const item=items[itemIndex];
+   const qty=Number(obj.quantidade);
+   if(!item){alert('Selecione uma peça válida.');return;}
+   if(!Number.isInteger(qty)||qty<=0){alert('Informe uma quantidade inteira maior que zero.');return;}
+   if(obj.tipo!=='Entrada'&&(Number(item.quantidade)||0)<qty){alert('Saldo insuficiente. Disponível: '+(Number(item.quantidade)||0)+' unidade(s).');return;}
+   let osIndex=null;
+   if(obj.tipo==='Uso em OS'){
+    if(obj.osIndex===''){alert('Selecione a ordem de serviço.');return;}
+    osIndex=Number(obj.osIndex);
+    if(!get('os')[osIndex]){alert('Ordem de serviço inválida.');return;}
+   }
+   const before=Number(item.quantidade)||0;
+   item.quantidade=String(obj.tipo==='Entrada'?before+qty:before-qty);
+   items[itemIndex]=item;put('estoque',items);
+   const movement={data:new Date().toISOString().slice(0,10),peca:item.nome,codigo:item.codigo||'',tipo:obj.tipo,quantidade:String(qty),osNumero:osIndex!==null?osIndex+1:'',osId:osIndex!==null?get('os')[osIndex].id||'':'',observacao:obj.observacao||''};
+   const history=get('movimentacoesEstoque');history.push(movement);put('movimentacoesEstoque',history);
+   if(osIndex!==null){
+    const osList=get('os');const os=osList[osIndex];os.pecas=os.pecas||[];os.pecas.push({nome:item.nome,codigo:item.codigo||'',quantidade:qty,custoUnitario:Number(item.custo)||0});
+    osList[osIndex]=os;put('os',osList);
+   }
+   closeModal();render();alert(obj.tipo==='Entrada'?'Entrada registrada e saldo atualizado!':obj.tipo==='Uso em OS'?'Peça baixada do estoque e vinculada à OS!':'Saída registrada e saldo atualizado!');return;
+  }
+  let arr=get(kind);
+  if(kind==='os'){
+   const previous=index!==null?arr[index]:null;
+   obj.id=previous?.id||('OS-'+Date.now()+'-'+Math.floor(Math.random()*10000));
+   // Preserve information that is maintained by other workflows, not by the OS form.
+   if(previous){
+    obj.pecas=previous.pecas||[];
+    obj.financeiroGerado=!!previous.financeiroGerado;
+   }
+  }
+  if(index===null)arr.push(obj);else arr[index]=obj;
+  put(kind,arr);
+  const saved=get(kind);
+  if(index===null && saved.length!==arr.length)throw new Error('O navegador não confirmou a gravação.');
+  closeModal();
+  render();
+  if(kind==='financeiro')alert('Lançamento salvo com sucesso!');
+  if(kind==='os'&&obj.status==='Concluída'&&!obj.financeiroGerado&&Number(obj.valor)>0){
+   if(confirm('OS concluída! Deseja gerar uma conta a receber no Financeiro no valor de '+money(obj.valor)+'?')){
+    const latest=get('os');
+    const pos=latest.findIndex(x=>x.id===obj.id);
+    if(pos>=0)generateFinanceFromOS(pos);
+   }
+  }
+ }catch(err){
+  console.error('Falha ao salvar formulário:',err);
+  alert('Não foi possível salvar. Detalhe: '+(err?.message||String(err)));
+ }
+}
+
+
+
+
+function openTruckHistory(index){
+ const truck=get('caminhoes')[index];
+ if(!truck){alert('Caminhão não encontrado.');return;}
+ const jobs=get('os').map((x,i)=>({...x,_index:i})).filter(x=>x.caminhao===truck.placa).sort((a,b)=>(b.dataOS||'').localeCompare(a.dataOS||''));
+ const totalServices=jobs.reduce((s,x)=>s+(Number(x.valor)||0),0);
+ const totalParts=jobs.reduce((s,x)=>s+osPartsCost(x),0);
+ const htmlRows=jobs.length?jobs.map(x=>`<tr><td>#${String(x._index+1).padStart(4,'0')}</td><td>${x.dataOS?new Date(x.dataOS+'T12:00:00').toLocaleDateString('pt-BR'):'—'}</td><td>${esc(x.descricao)}</td><td>${esc(x.status||'Aberta')}</td><td>${money(x.valor)}</td><td>${x.pecas?.length?x.pecas.map(p=>`${esc(p.nome)} (${p.quantidade})`).join('<br>'):'—'}</td></tr>`).join(''):'<tr><td colspan="6">Nenhuma ordem de serviço vinculada a este caminhão.</td></tr>';
+ $('#modalTitle').textContent='Ficha do caminhão';
+ $('#modalBody').innerHTML=`<div class="truck-profile"><div><small>VEÍCULO</small><h3>${esc(truck.marca||'')} ${esc(truck.modelo||'')}</h3><b>${esc(truck.placa)}</b></div><div><small>PROPRIETÁRIO</small><b>${esc(truck.dono||'—')}</b></div><div><small>ANO / KM ATUAL</small><b>${esc(truck.ano||'—')} · ${esc(truck.km||'—')} km</b></div></div><div class="finance-summary" style="margin:14px 0"><div class="stat"><small>Ordens registradas</small><strong>${jobs.length}</strong></div><div class="stat"><small>Valor dos serviços</small><strong>${money(totalServices)}</strong></div><div class="stat"><small>Custo das peças</small><strong>${money(totalParts)}</strong></div></div><h3>Histórico de manutenção</h3><div class="table-wrap"><table><thead><tr><th>OS</th><th>Data</th><th>Serviço</th><th>Status</th><th>Valor</th><th>Peças utilizadas</th></tr></thead><tbody>${htmlRows}</tbody></table></div><div class="modal-actions"><button class="btn secondary" onclick="closeModal()">Fechar</button></div>`;
+ $('#modalBack').style.display='flex';
+}
+
+function openStockMovement(itemIndex,type,osIndex=null){
+ const stock=get('estoque');
+ if(!stock.length){alert('Cadastre uma peça antes de movimentar o estoque.');return;}
+ openForm('movEstoque');
+ const form=$('#dataForm');
+ if(form){
+  form.elements.itemIndex.value=String(itemIndex);
+  form.elements.tipo.value=osIndex!==null?'Uso em OS':type;
+  if(osIndex!==null)form.elements.osIndex.value=String(osIndex);
+  toggleStockOSField();
+ }
+}
+function toggleStockOSField(){
+ const type=$('#stockMoveType')?.value;
+ const wrap=$('#stockOSField');
+ if(wrap)wrap.style.display=type==='Uso em OS'?'block':'none';
+}
+
+function generateFinanceFromOS(index){
+ try{
+  const osList=get('os');
+  const os=osList[index];
+  if(!os){alert('Não encontrei esta ordem de serviço.');return;}
+  if(os.status!=='Concluída'){alert('Somente uma OS concluída pode gerar uma conta a receber.');return;}
+  if(os.financeiroGerado||get('financeiro').some(x=>x.origemOSId===os.id)){
+   alert('Esta ordem de serviço já possui lançamento no Financeiro. Não foi criado outro.');
+   os.financeiroGerado=true;put('os',osList);render();return;
+  }
+  const valor=Number(os.valor)||0;
+  if(valor<=0){alert('Informe um valor maior que zero na ordem de serviço antes de gerar a cobrança.');return;}
+  const hoje=new Date();
+  const dataHoje=`${hoje.getFullYear()}-${String(hoje.getMonth()+1).padStart(2,'0')}-${String(hoje.getDate()).padStart(2,'0')}`;
+  const descricao=`OS ${String(index+1).padStart(4,'0')} - ${os.descricao||'Serviço de oficina'}`;
+  const financeiro=get('financeiro');
+  financeiro.push({
+   tipo:'Entrada',
+   categoria:'Serviço',
+   descricao,
+   valor:String(valor),
+   vencimento:dataHoje,
+   status:'A receber',
+   forma:'',
+   cliente:os.cliente||'',
+   caminhao:os.caminhao||'',
+   origemOSId:os.id,
+   origemOSNumero:index+1
+  });
+  put('financeiro',financeiro);
+  os.financeiroGerado=true;
+  osList[index]=os;
+  put('os',osList);
+  render();
+  alert('Conta a receber criada no Financeiro! Ela foi registrada como “A receber”, não como recebida.');
+ }catch(err){
+  console.error('Erro ao integrar OS ao Financeiro:',err);
+  alert('Não foi possível gerar a conta a receber: '+(err?.message||String(err)));
+ }
+}
+
+function updateFinanceFormStatus(){
+ let type=$('#finFormType')?.value;
+ let status=$('#finFormStatus');
+ if(!type||!status)return;
+ let current=status.value;
+ let opts=type==='Entrada'?['Recebido','A receber']:['Pago','A pagar'];
+ status.innerHTML=opts.map(v=>`<option>${v}</option>`).join('');
+ if(opts.includes(current))status.value=current;
+}
+function exportFinanceCSV(){
+ const rows=get('financeiro');
+ if(!rows.length){alert('Não há lançamentos financeiros para exportar.');return;}
+ const headers=['Tipo','Descrição','Categoria','Valor','Status','Vencimento','Pagamento','Cliente','Caminhão'];
+ const cell=v=>{const s=String(v??'').replace(/\r?\n/g,' ');return '"'+s.replace(/"/g,'""')+'"';};
+ const lines=[headers.map(cell).join(';')];
+ rows.forEach(x=>lines.push([
+  x.tipo,x.descricao,x.categoria,Number(x.valor||0).toFixed(2).replace('.',','),x.status,
+  x.vencimento||'',x.dataPagamento||'',x.cliente||'',x.caminhao||''
+ ].map(cell).join(';')));
+ const blob=new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/csv;charset=utf-8;'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');
+ a.href=url;a.download='oficinapro-financeiro-'+new Date().toISOString().slice(0,10)+'.csv';
+ document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+
+function exportStockMovementsCSV(){
+ const rows=get('movimentacoesEstoque');
+ if(!rows.length){alert('Não há movimentações de estoque para exportar.');return;}
+ const quote=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+ const data=[['Data','Peça','Código','Tipo','Quantidade','Número OS','Observação'],...rows.map(m=>[m.data||'',m.peca||'',m.codigo||'',m.tipo||'',Number(m.quantidade)||0,m.osNumero||'',m.observacao||''])];
+ const csv='\ufeff'+data.map(r=>r.map(quote).join(';')).join('\r\n');
+ const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='oficinapro-historico-estoque-'+new Date().toISOString().slice(0,10)+'.csv';document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+
+function exportStockCSV(){
+ const rows=get('estoque');
+ if(!rows.length){alert('Não há peças cadastradas para exportar.');return;}
+ const headers=['Peça','Código','Categoria','Fornecedor','Quantidade','Estoque mínimo','Custo unitário','Preço de venda','Valor total em custo','Situação'];
+ const cell=v=>{const s=String(v??'').replace(/\r?\n/g,' ');return '"'+s.replace(/"/g,'""')+'"';};
+ const lines=[headers.map(cell).join(';')];
+ rows.forEach(x=>{const q=Number(x.quantidade)||0,c=Number(x.custo)||0,min=Number(x.minimo)||0;lines.push([
+  x.nome,x.codigo,x.categoria,x.fornecedor,q,min,c.toFixed(2).replace('.',','),
+  (Number(x.venda)||0).toFixed(2).replace('.',','),(q*c).toFixed(2).replace('.',','),q<=min?'Repor estoque':'Normal'
+ ].map(cell).join(';'));});
+ const blob=new Blob(['\\ufeff'+lines.join('\\r\\n')],{type:'text/csv;charset=utf-8;'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');
+ a.href=url;a.download='oficinapro-estoque-'+new Date().toISOString().slice(0,10)+'.csv';
+ document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+
+function filterFinance(){
+ let type=$('#finTypeFilter')?.value||'';
+ let status=$('#finStatusFilter')?.value||'';
+ let q=($('#finSearch')?.value||'').toLowerCase();
+ document.querySelectorAll('#financeTable tbody tr').forEach(r=>{
+  r.style.display=(!type||r.dataset.type===type)&&(!status||r.dataset.status===status)&&r.dataset.search.includes(q)?'':'none';
+ });
+}
+
+function closeModal(){$('#modalBack').style.display='none'}
+function printDocumentWindow(title, body){
+ const w=window.open('','_blank','width=900,height=700');
+ if(!w){alert('O navegador bloqueou a janela de impressão. Permita pop-ups para este site e tente novamente.');return;}
+ w.document.open();
+ w.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${esc(title)}</title><style>
+ *{box-sizing:border-box}body{font:14px Arial,sans-serif;color:#18212f;margin:28px}h1{font-size:23px;margin:0 0 4px}h2{font-size:15px;margin:22px 0 8px;border-bottom:1px solid #cbd5e1;padding-bottom:6px}.muted{color:#64748b;font-size:12px}.top{display:flex;justify-content:space-between;gap:20px;border-bottom:2px solid #1e3a5f;padding-bottom:14px}.pill{border:1px solid #94a3b8;border-radius:5px;padding:6px 10px;white-space:nowrap}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{border:1px solid #dbe2ea;border-radius:5px;padding:9px;min-height:52px}.field b{display:block;font-size:11px;color:#64748b;text-transform:uppercase;margin-bottom:5px}.field span{white-space:pre-wrap;overflow-wrap:anywhere}.wide{grid-column:1/-1}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{border:1px solid #cbd5e1;padding:8px;text-align:left}th{background:#f1f5f9;font-size:12px}.total{text-align:right;font-size:18px;font-weight:bold;margin-top:14px}.signatures{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:70px}.signatures div{border-top:1px solid #334155;text-align:center;padding-top:8px;font-size:12px}.footer{margin-top:30px;color:#64748b;font-size:11px;text-align:center}@media print{body{margin:12mm}.no-print{display:none}}
+ </style></head><body>${body}<div class="footer">OficinaPro IA — Documento gerado pelo sistema. Confira os dados antes de entregar ao cliente.</div><script>window.onload=()=>setTimeout(()=>window.print(),250)<\/script>
+
+</body></html>`);
+ w.document.close();
+}
+function printOS(index){
+ const x=get('os')[index];if(!x){alert('Ordem de serviço não encontrada.');return;}
+ const date=v=>v?new Date(v+'T12:00:00').toLocaleDateString('pt-BR'):'—';
+ const number=x.numero||('OS-'+String(x.id||index+1).slice(0,8).toUpperCase());
+ const body=`<div class="top"><div><h1>ORDEM DE SERVIÇO</h1><div class="muted">OficinaPro IA · Gestão de oficina de veículos pesados</div></div><div class="pill"><b>${esc(number)}</b><br>Status: ${esc(x.status||'Aberta')}</div></div>
+ <h2>Identificação</h2><div class="grid"><div class="field"><b>Cliente</b><span>${esc(x.cliente||'—')}</span></div><div class="field"><b>Caminhão / placa</b><span>${esc(x.caminhao||'—')}</span></div><div class="field"><b>Data de entrada</b><span>${date(x.dataOS)}</span></div><div class="field"><b>Data de conclusão</b><span>${date(x.dataConclusao)}</span></div><div class="field"><b>Quilometragem</b><span>${esc(x.kmAtendimento||'Não informada')}</span></div><div class="field"><b>Valor cobrado</b><span>${money(x.valor)}</span></div>
+ <div class="field wide"><b>Problema / serviço solicitado</b><span>${esc(x.descricao||'—')}</span></div><div class="field wide"><b>Diagnóstico</b><span>${esc(x.diagnostico||'Não informado')}</span></div><div class="field wide"><b>Serviço realizado</b><span>${esc(x.servicoRealizado||'Não informado')}</span></div></div>
+ <h2>Resumo financeiro</h2><div class="grid"><div class="field"><b>Mão de obra</b><span>${money(x.custoMaoObra)}</span></div><div class="field"><b>Outras despesas</b><span>${money(x.outrasDespesas)}</span></div><div class="field"><b>Custo total apurado</b><span>${money(osTotalCost(x))}</span></div><div class="field"><b>Resultado estimado</b><span>${money(osProfit(x))}</span></div></div>
+ <div class="signatures"><div>Assinatura do responsável pela oficina</div><div>Assinatura do cliente</div></div>`;
+ printDocumentWindow('Ordem de Serviço '+number,body);
+}
+function printBudget(index){
+ const x=get('orcamentos')[index];if(!x){alert('Orçamento não encontrado.');return;}
+ const date=v=>v?new Date(v+'T12:00:00').toLocaleDateString('pt-BR'):'—';
+ const number=x.numero||('#'+String(index+1).padStart(4,'0'));
+ const rows=(x.itens||[]).map(it=>`<tr><td>${esc(it.tipo==='Servico'?'Serviço':'Peça')}</td><td>${esc(it.descricao||'—')}</td><td>${Number(it.quantidade)||0}</td><td>${money(it.valorUnitario)}</td><td>${money((Number(it.quantidade)||0)*(Number(it.valorUnitario)||0))}</td></tr>`).join('');
+ const body=`<div class="top"><div><h1>ORÇAMENTO</h1><div class="muted">OficinaPro IA · Proposta de peças e serviços</div></div><div class="pill"><b>${esc(number)}</b><br>Status: ${esc(x.status||'Rascunho')}</div></div>
+ <h2>Identificação</h2><div class="grid"><div class="field"><b>Cliente</b><span>${esc(x.cliente||'—')}</span></div><div class="field"><b>Caminhão / placa</b><span>${esc(x.caminhao||'—')}</span></div><div class="field"><b>Data de emissão</b><span>${date(x.dataEmissao)}</span></div><div class="field"><b>Validade</b><span>${date(x.dataValidade)}</span></div></div>
+ <h2>Itens do orçamento</h2><table><thead><tr><th>Tipo</th><th>Descrição</th><th>Qtd.</th><th>Valor unitário</th><th>Total</th></tr></thead><tbody>${rows||'<tr><td colspan="5">Nenhum item informado.</td></tr>'}</tbody></table><div class="total">Total: ${money(x.valor)}</div>
+ <h2>Observações</h2><div class="field"><span>${esc(x.observacoes||'Sem observações.')}</span></div><div class="signatures"><div>Assinatura da oficina</div><div>Aprovação / assinatura do cliente</div></div>`;
+ printDocumentWindow('Orçamento '+number,body);
+}
+function editItem(k,i){openForm(k,i)}
+function receiveLocalPurchase(i){
+ const buys=get('compras'), buy=buys[i];if(!buy||buy.status!=='Rascunho'){alert('Somente compras em rascunho podem ser recebidas.');return;}
+ if(!confirm('Receber esta compra? Esta ação de demonstração atualizará somente os dados locais deste navegador.'))return;
+ const parts=get('estoque'), p=parts[Number(buy.pecaIndex)];if(!p){alert('Peça não encontrada.');return;}
+ p.quantidade=String((Number(p.quantidade)||0)+Number(buy.quantidade));p.custo=String(Number(buy.custoUnitario)||0);parts[Number(buy.pecaIndex)]=p;put('estoque',parts);
+ const hist=get('movimentacoesEstoque');hist.push({data:todayISO(),peca:p.nome,codigo:p.codigo||'',tipo:'Entrada',quantidade:String(buy.quantidade),observacao:'Recebimento local da compra '+(buy.numero||('#'+(i+1)))});put('movimentacoesEstoque',hist);
+ buy.status='Recebida';buys[i]=buy;put('compras',buys);render();alert('Compra marcada como recebida e saldo local atualizado. Isto ainda não foi gravado no Supabase.');
+}
+function deleteItem(k,i){
+ if(k==='estoque'){
+  const item=get('estoque')[i];
+  if(get('movimentacoesEstoque').some(m=>m.codigo&&m.codigo===item?.codigo)){alert('Esta peça possui histórico de movimentações e não pode ser excluída. Você pode editar o cadastro ou manter o histórico.');return;}
+ }
+ if(confirm('Tem certeza que deseja excluir este registro?')){let a=get(k);a.splice(i,1);put(k,a);render()}
+}
+$('#modalBack').addEventListener('click',e=>{if(e.target.id==='modalBack')closeModal()});
+render();
+</script>
+
+<script>
+// OficinaPro IA v2.6.6 — Salvamento transacional de compras.
+// Rascunhos são salvos pela RPC salvar_compra_rascunho; recebimento usa receber_compra.
+(function(){
+ const get=k=>{try{return JSON.parse(localStorage.getItem('op_'+k)||'[]')}catch{return []}};
+ const put=(k,v)=>localStorage.setItem('op_'+k,JSON.stringify(v));
+ const cloud=()=>window.opCloud;
+ const uuid=v=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v||''));
+ const previousLoad=window.opLoadBaseRecords;
+ async function loadPurchases(ctx){
+  const [fr,cr,ir]=await Promise.all([
+   ctx.client.from('fornecedores').select('*').eq('oficina_id',ctx.oficinaId).order('nome'),
+   ctx.client.from('compras').select('*').eq('oficina_id',ctx.oficinaId).order('data_compra',{ascending:false}),
+   ctx.client.from('compra_itens').select('*').eq('oficina_id',ctx.oficinaId).order('created_at')
+  ]);
+  if(fr.error)throw fr.error;if(cr.error)throw cr.error;if(ir.error)throw ir.error;
+  const suppliers=(fr.data||[]).map(r=>({id:r.id,nome:r.nome||'',documento:r.documento||'',telefone:r.telefone||'',email:r.email||'',contato:r.contato||'',observacoes:r.observacoes||'',ativo:r.ativo!==false}));
+  const parts=get('estoque');
+  const financeRows=get('financeiro');
+  const purchases=(cr.data||[]).map(r=>{
+   const supplier=suppliers.find(x=>x.id===r.fornecedor_id);
+   const items=(ir.data||[]).filter(x=>x.compra_id===r.id).map(x=>{
+    const part=parts.find(p=>p.id===x.peca_id);
+    return {id:x.id,pecaId:x.peca_id,pecaNome:part?.nome||'Peça não encontrada',pecaCodigo:part?.codigo||'',quantidade:Number(x.quantidade)||0,custoUnitario:Number(x.custo_unitario)||0};
+   });
+   const total=items.reduce((sum,x)=>sum+x.quantidade*x.custoUnitario,0);
+   return {id:r.id,fornecedorId:r.fornecedor_id,fornecedorNome:supplier?.nome||'Fornecedor não encontrado',data:r.data_compra||'',numero:r.numero||'',observacoes:r.observacoes||'',status:r.status||'Rascunho',total:Number(r.valor_total??total)||0,itens:items,quantidade:items.reduce((sum,x)=>sum+x.quantidade,0),pecaId:items[0]?.pecaId||'',pecaNome:items[0]?.pecaNome||'',custoUnitario:items[0]?.custoUnitario??0,origemFinanceiroId:financeRows.find(f=>f.origemCompraId===r.id)?.id||null};
+  });
+  put('fornecedores',suppliers);put('compras',purchases);
+ }
+ window.opLoadBaseRecords=async function(){
+  if(!cloud())return;
+  await previousLoad();
+  try{await loadPurchases(cloud());if(typeof render==='function')render()}
+  catch(e){console.error('Falha ao carregar fornecedores e compras online:',e);alert('Não foi possível carregar Fornecedores e Compras: '+(e.message||e))}
+ };
+ const previousSave=window.saveCurrentForm;
+ window.saveCurrentForm=async function(kind,index){
+  if(kind!=='fornecedores'&&kind!=='compras')return previousSave(kind,index);
+  const ctx=cloud(),form=document.querySelector('#dataForm');
+  if(!ctx||!form){alert('Sessão desconectada ou formulário não encontrado.');return}
+  const fd=new FormData(form),obj=Object.fromEntries(fd.entries());
+  try{
+   if(kind==='fornecedores'){
+    const nome=String(obj.nome||'').trim();if(!nome){alert('Informe o nome do fornecedor.');return}
+    const current=index===null?null:get('fornecedores')[index];
+    const payload={oficina_id:ctx.oficinaId,nome,documento:String(obj.documento||'').trim()||null,telefone:String(obj.telefone||'').trim()||null,email:String(obj.email||'').trim()||null,contato:String(obj.contato||'').trim()||null,observacoes:String(obj.observacoes||'').trim()||null,ativo:true};
+    const result=current?.id
+      ? await ctx.client.from('fornecedores').update(payload).eq('id',current.id).eq('oficina_id',ctx.oficinaId)
+      : await ctx.client.from('fornecedores').insert(payload);
+    if(result.error)throw result.error;
+   }else{
+    const suppliers=get('fornecedores'),parts=get('estoque');
+    const supplier=suppliers.find(x=>x.id===String(obj.fornecedorId||''));
+    const part=parts.find(x=>String(x.id)===String(obj.pecaIndex||''));
+    const qty=Number(obj.quantidade),cost=Number(obj.custoUnitario);
+    if(!supplier||!uuid(supplier.id)){alert('Selecione um fornecedor cadastrado e sincronizado.');return}
+    if(!part?.id||!uuid(part.id)){alert('Selecione uma peça cadastrada no estoque online.');return}
+    if(!Number.isInteger(qty)||qty<=0||!Number.isFinite(cost)||cost<0){alert('Informe quantidade inteira maior que zero e custo válido.');return}
+    const current=index===null?null:get('compras')[index];
+    if(current&&current.status!=='Rascunho'){alert('Compras recebidas ou canceladas não podem ser editadas.');return}
+    if(current&&current.status!=='Rascunho'){alert('Compras recebidas ou canceladas não podem ser editadas.');return}
+    const result=await ctx.client.rpc('salvar_compra_rascunho',{
+     p_compra_id:current?.id||null,
+     p_oficina_id:ctx.oficinaId,
+     p_fornecedor_id:supplier.id,
+     p_data_compra:String(obj.data||new Date().toISOString().slice(0,10)),
+     p_numero:String(obj.numero||'').trim()||null,
+     p_observacoes:String(obj.observacoes||'').trim()||null,
+     p_peca_id:part.id,
+     p_quantidade:qty,
+     p_custo_unitario:Number(cost.toFixed(2))
+    });
+    if(result.error)throw result.error;
+   }
+   await window.opLoadBaseRecords();if(typeof closeModal==='function')closeModal();if(typeof render==='function')render();
+   alert(kind==='fornecedores'?'Fornecedor salvo no banco online!':'Compra salva como rascunho no banco online!');
+  }catch(e){console.error('Falha ao salvar '+kind+':',e);alert('Não foi possível salvar: '+(e.message||e))}
+ };
+ window.generateFinanceFromPurchase=async function(index){
+  const ctx=cloud(),buy=get('compras')[index];
+  if(!ctx||!buy?.id){alert('Compra não encontrada ou sessão desconectada.');return}
+  if(buy.status!=='Recebida'){alert('Receba a compra antes de gerar a conta a pagar.');return}
+  if(buy.origemFinanceiroId||get('financeiro').some(x=>x.origemCompraId===buy.id)){alert('Esta compra já está vinculada ao Financeiro.');return}
+  const amount=Number(buy.total)||0;if(amount<=0){alert('O valor da compra precisa ser maior que zero.');return}
+  if(!confirm('Gerar uma conta a pagar de '+money(amount)+' para '+(buy.fornecedorNome||'o fornecedor')+'?'))return;
+  try{
+   const payload={oficina_id:ctx.oficinaId,ordem_servico_id:null,compra_id:buy.id,descricao:'Compra '+(buy.numero||'')+' — '+(buy.fornecedorNome||'Fornecedor'),tipo:'Saída',categoria:'Peças',valor:amount,data_vencimento:buy.data||null,data_pagamento:null,status:'A pagar'};
+   const {error}=await ctx.client.from('financeiro').insert(payload);if(error)throw error;
+   await window.opLoadBaseRecords();
+   alert('Conta a pagar criada no Financeiro e vinculada a esta compra.');
+  }catch(e){console.error('Falha ao gerar conta a pagar da compra:',e);alert('Não foi possível gerar a conta a pagar: '+(e.message||e))}
+ };
+ window.receiveLocalPurchase=async function(index){
+  const ctx=cloud(),buy=get('compras')[index];
+  if(!ctx||!buy?.id){alert('Compra não encontrada ou sessão desconectada.');return}
+  if(buy.status!=='Rascunho'){alert('Somente compras em rascunho podem ser recebidas.');return}
+  if(!confirm('Confirmar recebimento desta compra? O estoque e o histórico serão atualizados juntos. Esta ação não poderá ser desfeita pelo botão de recebimento.'))return;
+  try{
+   const {data,error}=await ctx.client.rpc('receber_compra',{p_compra_id:buy.id});
+   if(error)throw error;
+   await window.opLoadBaseRecords();
+   alert('Compra recebida com sucesso! '+(data?.itens_recebidos??'')+' item(ns) processado(s). Estoque e histórico atualizados.');
+  }catch(e){console.error('Falha no recebimento transacional:',e);alert('Não foi possível receber a compra. Nenhuma alteração parcial foi confirmada. Detalhe: '+(e.message||e))}
+ };
+ const previousDelete=window.deleteItem;
+ window.deleteItem=async function(kind,index){
+  if(kind!=='fornecedores'&&kind!=='compras')return previousDelete(kind,index);
+  const ctx=cloud();if(!ctx){alert('Sessão desconectada.');return}
+  const item=get(kind)[index];if(!item?.id)return;
+  if(kind==='compras'&&item.status!=='Rascunho'){alert('Somente compras em rascunho podem ser excluídas. O histórico de compras recebidas deve ser preservado.');return}
+  if(kind==='fornecedores'){
+   const linked=await ctx.client.from('compras').select('id').eq('oficina_id',ctx.oficinaId).eq('fornecedor_id',item.id).limit(1);
+   if(linked.error){alert('Não foi possível verificar compras vinculadas: '+linked.error.message);return}
+   if(linked.data?.length){alert('Este fornecedor possui compras registradas e não pode ser excluído.');return}
+  }
+  if(!confirm(kind==='compras'?'Excluir esta compra em rascunho?':'Excluir este fornecedor?'))return;
+  try{const {error}=await ctx.client.from(kind).delete().eq('id',item.id).eq('oficina_id',ctx.oficinaId);if(error)throw error;await window.opLoadBaseRecords()}
+  catch(e){console.error(e);alert('Não foi possível excluir: '+(e.message||e))}
+ };
+})();
+</script>
+
+<script>
+async function analyzeWorkshopCase(){
+ const vehicle=document.getElementById('aiVehicle')?.value.trim()||'Não informado';
+ const system=document.getElementById('aiSystem')?.value||'Não identificado';
+ const symptoms=document.getElementById('aiSymptoms')?.value.trim()||'';
+ const codes=document.getElementById('aiCodes')?.value.trim()||'Não informado';
+ const checks=document.getElementById('aiChecks')?.value.trim()||'Não informado';
+ const btn=document.getElementById('aiAnalyzeBtn'), panel=document.getElementById('aiResultPanel');
+ if(!symptoms){alert('Descreva os sintomas antes de solicitar a análise.');return;}
+ const ctx=window.opCloud;
+ if(!ctx?.client){alert('Sua sessão não está conectada. Entre novamente.');return;}
+ btn.disabled=true;btn.textContent='Analisando...';
+ panel.innerHTML='<h3>Análise técnica</h3><p>O assistente está avaliando as informações. Aguarde...</p>';
+ try{
+  const {data,error}=await ctx.client.functions.invoke('oficinapro-assistente',{body:{vehicle,system,symptoms,codes,checks}});
+  if(error)throw error;
+  const answer=data?.answer||data?.result||data?.output_text;
+  if(!answer)throw new Error('A função respondeu, mas não retornou o campo answer.');
+  const safe=String(answer).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+  panel.innerHTML='<h3>Análise técnica</h3><div style="white-space:pre-wrap;line-height:1.65">'+safe+'</div>';
+ }catch(err){
+  console.error('Assistente IA:',err);
+  let detail=String(err.message||err);
+  try{
+   const response=err.context;
+   if(response && typeof response.clone==='function'){
+    const payload=await response.clone().json();
+    detail=String(payload.error||payload.message||detail);
+   }
+  }catch(_){}
+  const lower=detail.toLowerCase();
+  const noCredits=/insufficient_quota|no credits|credits remaining|billing hard limit|exceeded your current quota|credit balance/i.test(lower);
+  const safe=String(detail).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+  if(noCredits){
+   panel.innerHTML='<h3>Assistente IA temporariamente pausado</h3><p>A conexão com a função está funcionando, mas a conta da API OpenAI está sem créditos disponíveis. Não é necessário alterar o Netlify, o Supabase ou o cadastro da oficina.</p><p>Quando quiser reativar este recurso, será necessário adicionar créditos à conta da API. Até lá, os demais módulos do OficinaPro IA podem continuar sendo utilizados normalmente.</p>';
+  }else{
+   panel.innerHTML='<h3>Análise técnica</h3><p>Não foi possível concluir a análise. Confira os detalhes abaixo; os demais módulos continuam disponíveis.</p><p style="color:var(--muted);font-size:12px">'+safe+'</p>';
+  }
+ }finally{btn.disabled=false;btn.textContent='Analisar caso';}
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function(){
+ const SUPABASE_URL = "https://efrrkiwrstihqpsoflhl.supabase.co";
+ const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_grGqAn-2jGb98UMP7W1QXw_DCAlhldO";
+ const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+ const gate = document.getElementById('opAuthGate');
+ const title = document.getElementById('opAuthTitle');
+ const intro = document.getElementById('opAuthIntro');
+ const email = document.getElementById('opAuthEmail');
+ const password = document.getElementById('opAuthPassword');
+ const officeWrap = document.getElementById('opOfficeField');
+ const officeName = document.getElementById('opOfficeName');
+ const primary = document.getElementById('opAuthPrimary');
+ const secondary = document.getElementById('opAuthSecondary');
+ const status = document.getElementById('opAuthStatus');
+ const logout = document.getElementById('opAuthLogout');
+ let mode = 'login';
+ let currentUser = null;
+
+ function message(text, kind='info'){
+   status.className = kind;
+   status.textContent = text;
+ }
+ function setMode(next){
+   mode = next;
+   status.className = '';
+   status.textContent = '';
+   officeWrap.style.display = 'none';
+   if(next === 'login'){
+     title.textContent = 'Acesse sua oficina';
+     intro.textContent = 'Entre com seu e-mail e senha para acessar o OficinaPro IA.';
+     primary.textContent = 'Entrar';
+     secondary.textContent = 'Criar uma conta';
+     password.autocomplete = 'current-password';
+   } else if(next === 'signup'){
+     title.textContent = 'Criar acesso';
+     intro.textContent = 'Cadastre seu e-mail e uma senha. Se a confirmação estiver ativa, confira sua caixa de entrada.';
+     primary.textContent = 'Cadastrar';
+     secondary.textContent = 'Já tenho uma conta';
+     password.autocomplete = 'new-password';
+   } else if(next === 'office'){
+     title.textContent = 'Cadastre sua oficina';
+     intro.textContent = 'Sua conta foi autenticada. Informe o nome da oficina para criar o vínculo seguro.';
+     primary.textContent = 'Criar oficina';
+     secondary.textContent = 'Sair';
+     officeWrap.style.display = 'block';
+   }
+ }
+ async function showApp(user){
+   currentUser = user;
+   const {data: membership, error} = await client
+     .from('oficina_usuarios')
+     .select('oficina_id')
+     .eq('user_id', user.id)
+     .limit(1)
+     .maybeSingle();
+   if(error){
+     gate.style.display = 'flex';
+     setMode('login');
+     message('Não consegui verificar o vínculo da oficina: ' + error.message, 'error');
+     return;
+   }
+   if(!membership){
+     gate.style.display = 'flex';
+     setMode('office');
+     message('Conta autenticada. Falta criar a oficina para este usuário.', 'info');
+     return;
+   }
+   gate.style.display = 'none';
+   window.opCloud = { client, user, oficinaId: membership.oficina_id };
+   if (window.opLoadBaseRecords) await window.opLoadBaseRecords();
+   logout.style.display = 'block';
+   const notice = document.getElementById('opCloudNotice');
+   if(notice) notice.innerHTML = 'Conectado como <b>' + user.email + '</b>. Oficina vinculada. <b>Importante:</b> Clientes, caminhões, ordens de serviço e financeiro são sincronizados com o banco online. Estoque e peças também são sincronizados com o banco online. Orçamentos também são sincronizados com o banco online. Relatórios incluem indicadores de orçamentos. Assistente técnico preparado para integração segura.';
+ }
+ async function handlePrimary(){
+   const e = email.value.trim();
+   const p = password.value;
+   try{
+     primary.disabled = true;
+     if(mode === 'office'){
+       const name = officeName.value.trim();
+       if(!name){ message('Informe o nome da oficina.', 'error'); return; }
+       const {data, error} = await client.rpc('criar_oficina_inicial', {nome_oficina:name});
+       if(error) throw error;
+       message('Oficina criada com sucesso. Preparando acesso...', 'success');
+       const {data:userData} = await client.auth.getUser();
+       await showApp(userData.user);
+       return;
+     }
+     if(!e || !p){ message('Preencha e-mail e senha.', 'error'); return; }
+     if(mode === 'signup'){
+       if(p.length < 8){ message('Use uma senha com pelo menos 8 caracteres.', 'error'); return; }
+       const {data, error} = await client.auth.signUp({email:e, password:p});
+       if(error) throw error;
+       if(data.session){
+         message('Cadastro concluído. Vamos configurar sua oficina.', 'success');
+         await showApp(data.user);
+       } else {
+         message('Cadastro recebido. Confira seu e-mail e confirme o endereço. Depois volte a esta página e entre com sua senha.', 'success');
+       }
+     } else {
+       const {data, error} = await client.auth.signInWithPassword({email:e, password:p});
+       if(error) throw error;
+       await showApp(data.user);
+     }
+   } catch(err){
+     message(err.message || 'Ocorreu um erro. Tente novamente.', 'error');
+   } finally {
+     primary.disabled = false;
+   }
+ }
+ primary.addEventListener('click', handlePrimary);
+ secondary.addEventListener('click', async ()=>{
+   if(mode === 'login') setMode('signup');
+   else if(mode === 'signup') setMode('login');
+   else {
+     await client.auth.signOut();
+     currentUser = null;
+     logout.style.display = 'none';
+     gate.style.display = 'flex';
+     setMode('login');
+   }
+ });
+ logout.addEventListener('click', async ()=>{
+   await client.auth.signOut();
+   currentUser = null;
+   logout.style.display = 'none';
+   gate.style.display = 'flex';
+   setMode('login');
+ });
+ password.addEventListener('keydown', e=>{if(e.key==='Enter') handlePrimary();});
+ client.auth.onAuthStateChange((_event, session)=>{
+   if(session && !currentUser) setTimeout(()=>showApp(session.user), 0);
+ });
+ client.auth.getSession().then(({data})=>{
+   if(data.session) showApp(data.session.user);
+   else { gate.style.display='flex'; setMode('login'); }
+ });
+})();
+</script>
+
+
+<script>
+// OficinaPro IA 1.1 — sincronização online de Clientes e Caminhões.
+// Todas as consultas são limitadas ao oficina_id da sessão autenticada;
+// o RLS do Supabase continua sendo a segunda camada de proteção.
+(function(){
+ const localGet = key => { try { return JSON.parse(localStorage.getItem('op_'+key)||'[]'); } catch { return []; } };
+ const localPut = (key, value) => localStorage.setItem('op_'+key, JSON.stringify(value));
+ const cloud = () => window.opCloud;
+
+ function fromClient(row){
+   return { id:row.id, nome:row.nome||'', telefone:row.telefone||'', doc:row.documento||'', email:row.email||'', endereco:row.endereco||'', observacoes:row.observacoes||'' };
+ }
+ function fromTruck(row, clients){
+   const owner = clients.find(c=>c.id===row.cliente_id);
+   return { id:row.id, cliente_id:row.cliente_id||null, dono:owner?.nome||'', placa:row.placa||'', marca:row.marca||'', modelo:row.modelo||'', ano:row.ano??'', km:row.quilometragem??'', observacoes:row.observacoes||'' };
+ }
+ window.opLoadBaseRecords = async function(){
+   const ctx=cloud(); if(!ctx) return;
+   const {data:clients,error:ce}=await ctx.client.from('clientes')
+     .select('id,oficina_id,nome,telefone,email,documento,endereco,observacoes,created_at')
+     .eq('oficina_id',ctx.oficinaId).order('created_at',{ascending:true});
+   if(ce){console.error(ce);alert('Não foi possível carregar os clientes do banco: '+ce.message);return;}
+   const mappedClients=(clients||[]).map(fromClient);
+   const {data:trucks,error:te}=await ctx.client.from('caminhoes')
+     .select('id,oficina_id,cliente_id,placa,marca,modelo,ano,quilometragem,observacoes,created_at')
+     .eq('oficina_id',ctx.oficinaId).order('created_at',{ascending:true});
+   if(te){console.error(te);alert('Não foi possível carregar os caminhões do banco: '+te.message);return;}
+   localPut('clientes',mappedClients);
+   localPut('caminhoes',(trucks||[]).map(r=>fromTruck(r,mappedClients)));
+   if(typeof render==='function') render();
+ };
+
+ const originalSave=window.saveCurrentForm;
+ window.saveCurrentForm=async function(kind,index){
+   if(kind!=='clientes' && kind!=='caminhoes') return originalSave(kind,index);
+   const ctx=cloud();
+   if(!ctx){alert('Sua sessão não está conectada. Entre novamente.');return;}
+   const form=document.querySelector('#dataForm');
+   if(!form){alert('Não encontrei o formulário aberto.');return;}
+   const obj=Object.fromEntries(new FormData(form).entries());
+   if(kind==='clientes' && !obj.nome?.trim()){alert('Preencha o nome do cliente.');return;}
+   if(kind==='caminhoes' && !obj.placa?.trim()){alert('Preencha a placa do caminhão.');return;}
+   try{
+     let table=ctx.client.from(kind);
+     let payload;
+     if(kind==='clientes'){
+       payload={oficina_id:ctx.oficinaId,nome:obj.nome.trim(),telefone:obj.telefone||null,email:obj.email||null,documento:obj.doc||null,endereco:obj.endereco||null,observacoes:obj.observacoes||null};
+     }else{
+       const clients=localGet('clientes');
+       const owner=clients.find(c=>c.nome===obj.dono);
+       payload={oficina_id:ctx.oficinaId,cliente_id:owner?.id||null,placa:obj.placa.trim().toUpperCase(),marca:obj.marca||null,modelo:obj.modelo||null,ano:obj.ano?Number(obj.ano):null,quilometragem:obj.km?Number(String(obj.km).replace(/[^\d]/g,'')):null,observacoes:obj.observacoes||null};
+       if(obj.dono && !owner){alert('O proprietário selecionado não foi encontrado. Atualize a tela de Clientes e tente novamente.');return;}
+     }
+     const current=(index===null?null:localGet(kind)[index]);
+     let result;
+     if(current?.id){
+       result=await table.update(payload).eq('id',current.id).eq('oficina_id',ctx.oficinaId).select('id').single();
+     }else{
+       result=await table.insert(payload).select('id').single();
+     }
+     if(result.error) throw result.error;
+     await window.opLoadBaseRecords();
+     if(typeof closeModal==='function') closeModal();
+     if(typeof render==='function') render();
+   }catch(err){
+     console.error('Falha ao salvar '+kind,err);
+     alert('Não foi possível salvar no banco online: '+(err.message||String(err)));
+   }
+ };
+
+ const originalDelete=window.deleteItem;
+ window.deleteItem=async function(kind,index){
+   if(kind!=='clientes' && kind!=='caminhoes') return originalDelete(kind,index);
+   const ctx=cloud(); if(!ctx){alert('Sua sessão não está conectada.');return;}
+   const item=localGet(kind)[index]; if(!item)return;
+   if(!confirm('Tem certeza que deseja excluir este registro do banco online?'))return;
+   try{
+     const {error}=await ctx.client.from(kind).delete().eq('id',item.id).eq('oficina_id',ctx.oficinaId);
+     if(error)throw error;
+     await window.opLoadBaseRecords();
+   }catch(err){
+     console.error(err);
+     alert('Não foi possível excluir. Verifique se o registro está vinculado a uma ordem de serviço ou caminhão. Detalhe: '+(err.message||String(err)));
+   }
+ };
+})();
+</script>
+
+
+<script>
+// OficinaPro IA 1.2 — sincronização online de Ordens de Serviço.
+// Mantém o vínculo por oficina_id e utiliza os UUIDs reais do Supabase.
+(function(){
+ const localGet = key => { try { return JSON.parse(localStorage.getItem('op_'+key)||'[]'); } catch { return []; } };
+ const localPut = (key, value) => localStorage.setItem('op_'+key, JSON.stringify(value));
+ const cloud = () => window.opCloud;
+
+ function mapOS(row, clients, trucks){
+   const client=clients.find(x=>x.id===row.cliente_id);
+   const truck=trucks.find(x=>x.id===row.caminhao_id);
+   return {
+     id:row.id,
+     cliente_id:row.cliente_id||null,
+     caminhao_id:row.caminhao_id||null,
+     cliente:client?.nome||'',
+     caminhao:truck?.placa||'',
+     numero:row.id ? ('OS-'+String(row.id).slice(0,8).toUpperCase()) : '',
+     dataOS:row.data_entrada||'',
+     dataConclusao:row.data_conclusao||'',
+     descricao:row.descricao||'',
+     diagnostico:row.diagnostico||'',
+     servicoRealizado:row.servico_realizado||'',
+     kmAtendimento:row.quilometragem??row.Quilometragem??'',
+     status:row.status||row.Status||'Aberta',
+     valor:row.valor_cobrado??'',
+     custoMaoObra:row.custo_mao_obra??'',
+     outrasDespesas:row.outras_despesas??'',
+     financeiroGerado:!!row.financeiro_gerado,
+     pecas:[]
+   };
+ }
+
+ const previousLoad=window.opLoadBaseRecords;
+ window.opLoadBaseRecords=async function(){
+   const ctx=cloud(); if(!ctx) return;
+   await previousLoad();
+   const clients=localGet('clientes'), trucks=localGet('caminhoes');
+   const {data,error}=await ctx.client.from('ordens_servico')
+     .select('*')
+     .eq('oficina_id',ctx.oficinaId).order('created_at',{ascending:true});
+   if(error){console.error(error);alert('Não foi possível carregar as ordens de serviço online: '+error.message);return;}
+   const old=localGet('os');
+   const mapped=(data||[]).map(row=>{
+     const fresh=mapOS(row,clients,trucks);
+     const previous=old.find(x=>x.id===row.id);
+     if(previous?.pecas) fresh.pecas=previous.pecas;
+     return fresh;
+   });
+   localPut('os',mapped);
+   if(typeof render==='function')render();
+ };
+
+ const previousSave=window.saveCurrentForm;
+ window.saveCurrentForm=async function(kind,index){
+   if(kind!=='os') return previousSave(kind,index);
+   const ctx=cloud();
+   if(!ctx){alert('Sua sessão não está conectada. Entre novamente.');return;}
+   const form=document.querySelector('#dataForm');
+   if(!form){alert('Não encontrei o formulário aberto.');return;}
+   const obj=Object.fromEntries(new FormData(form).entries());
+   if(!obj.cliente?.trim()||!obj.descricao?.trim()){alert('Preencha cliente e descrição do serviço.');return;}
+   for(const f of ['valor','custoMaoObra','outrasDespesas','kmAtendimento']){
+     const n=Number(obj[f]||0);
+     if(!Number.isFinite(n)||n<0){alert('Valores e quilometragem não podem ser negativos.');return;}
+   }
+   const clients=localGet('clientes'), trucks=localGet('caminhoes');
+   const client=clients.find(x=>x.nome===obj.cliente);
+   const truck=trucks.find(x=>x.placa===obj.caminhao);
+   if(!client){alert('Cliente não encontrado no banco online. Atualize a página e tente novamente.');return;}
+   if(obj.caminhao && !truck){alert('Caminhão não encontrado no banco online. Atualize a página e tente novamente.');return;}
+   const current=index===null?null:localGet('os')[index];
+   const payload={
+     oficina_id:ctx.oficinaId,
+     cliente_id:client.id,
+     caminhao_id:truck?.id||null,
+     data_entrada:obj.dataOS||new Date().toISOString().slice(0,10),
+     data_conclusao:obj.status==='Concluída'?(current?.dataConclusao||new Date().toISOString().slice(0,10)):null,
+     descricao:obj.descricao.trim(),
+     diagnostico:obj.diagnostico||null,
+     servico_realizado:obj.servicoRealizado||null,
+     valor_cobrado:obj.valor?Number(obj.valor):null,
+     custo_mao_obra:obj.custoMaoObra?Number(obj.custoMaoObra):null,
+     outras_despesas:obj.outrasDespesas?Number(obj.outrasDespesas):null,
+     status:obj.status||'Aberta',
+     financeiro_gerado:!!current?.financeiroGerado
+   };
+   try{
+     let result;
+     if(current?.id && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(current.id)){
+       result=await ctx.client.from('ordens_servico').update(payload)
+         .eq('id',current.id).eq('oficina_id',ctx.oficinaId).select('id').single();
+     }else{
+       result=await ctx.client.from('ordens_servico').insert(payload).select('id').single();
+     }
+     if(result.error)throw result.error;
+     await window.opLoadBaseRecords();
+     if(typeof closeModal==='function')closeModal();
+     if(typeof render==='function')render();
+     alert('Ordem de serviço salva no banco online com sucesso!');
+   }catch(err){
+     console.error('Falha ao salvar OS online:',err);
+     alert('Não foi possível salvar a ordem de serviço no banco online: '+(err.message||String(err)));
+   }
+ };
+
+ const previousDelete=window.deleteItem;
+ window.deleteItem=async function(kind,index){
+   if(kind!=='os') return previousDelete(kind,index);
+   const ctx=cloud(); if(!ctx){alert('Sua sessão não está conectada.');return;}
+   const item=localGet('os')[index]; if(!item)return;
+   if(!confirm('Tem certeza que deseja excluir esta ordem de serviço do banco online?'))return;
+   try{
+     const {error}=await ctx.client.from('ordens_servico').delete()
+       .eq('id',item.id).eq('oficina_id',ctx.oficinaId);
+     if(error)throw error;
+     await window.opLoadBaseRecords();
+   }catch(err){
+     console.error(err);
+     alert('Não foi possível excluir a OS online: '+(err.message||String(err)));
+   }
+ };
+})();
+</script>
+
+
+<script>
+// OficinaPro IA 1.3.1 — correção dos nomes reais das colunas do Financeiro.
+// Usa os nomes reais das colunas do Supabase, inclusive "descrição", "Valor" e "Status".
+// Todas as operações são limitadas à oficina autenticada; o RLS permanece ativo.
+(function(){
+  const localGet = key => { try { return JSON.parse(localStorage.getItem('op_'+key)||'[]'); } catch { return []; } };
+  const localPut = (key, value) => localStorage.setItem('op_'+key, JSON.stringify(value));
+  const cloud = () => window.opCloud;
+
+  function mapFinance(row){
+    return {
+      id: row.id,
+      tipo: row.tipo || 'Entrada',
+      categoria: row.categoria || '',
+      descricao: row.descricao || '',
+      valor: String(row.valor ?? ''),
+      vencimento: row.data_vencimento || '',
+      dataPagamento: row.data_pagamento || '',
+      status: row.status || (row.tipo === 'Entrada' ? 'A receber' : 'A pagar'),
+      forma: '',
+      origemOSId: row.ordem_servico_id || null,
+      origemCompraId: row.compra_id || null
+    };
+  }
+
+  function financePayload(obj, ctx){
+    const settled = obj.status === 'Recebido' || obj.status === 'Pago';
+    return {
+      oficina_id: ctx.oficinaId,
+      ordem_servico_id: obj.origemOSId || null,
+      compra_id: obj.origemCompraId || null,
+      descricao: String(obj.descricao || '').trim(),
+      tipo: obj.tipo === 'Saída' ? 'Saída' : 'Entrada',
+      categoria: obj.categoria || null,
+      valor: Number(obj.valor),
+      data_vencimento: obj.vencimento || null,
+      data_pagamento: obj.dataPagamento || (settled ? new Date().toISOString().slice(0,10) : null),
+      status: obj.status
+    };
+  }
+
+  const previousLoad = window.opLoadBaseRecords;
+  window.opLoadBaseRecords = async function(){
+    const ctx = cloud();
+    if(!ctx) return;
+    await previousLoad();
+    const {data, error} = await ctx.client.from('financeiro')
+      .select('*')
+      .eq('oficina_id', ctx.oficinaId)
+      .order('created_at', {ascending:true});
+    if(error){
+      console.error('Falha ao carregar Financeiro online:', error);
+      alert('Não foi possível carregar o Financeiro online: '+error.message);
+      return;
+    }
+    const mapped = (data || []).map(mapFinance);
+    localPut('financeiro', mapped);
+
+    // Reconstitui o vínculo das compras com contas a pagar.
+    const linkedPurchases = new Map(mapped.filter(x=>x.origemCompraId).map(x=>[x.origemCompraId,x.id]));
+    const purchaseRows = localGet('compras');
+    let purchasesChanged = false;
+    purchaseRows.forEach(p=>{ const linked=linkedPurchases.get(p.id)||null; if((p.origemFinanceiroId||null)!==linked){p.origemFinanceiroId=linked;purchasesChanged=true;} });
+    if(purchasesChanged) localPut('compras',purchaseRows);
+
+    // Reconstitui a marcação da OS a partir dos lançamentos vinculados no banco.
+    const linkedOS = new Set(mapped.map(x=>x.origemOSId).filter(Boolean));
+    const osList = localGet('os');
+    let changed = false;
+    osList.forEach(os=>{
+      const generated = !!(os.id && linkedOS.has(os.id));
+      if(!!os.financeiroGerado !== generated){ os.financeiroGerado = generated; changed = true; }
+    });
+    if(changed) localPut('os', osList);
+    if(typeof render === 'function') render();
+  };
+
+  window.settleFinanceEntry = async function(index){
+    const ctx = cloud();
+    const item = localGet('financeiro')[index];
+    if(!ctx || !item?.id){ alert('Lançamento não encontrado ou sessão desconectada.'); return; }
+    const nextStatus = item.tipo === 'Saída' ? 'Pago' : 'Recebido';
+    const label = item.tipo === 'Saída' ? 'pagamento' : 'recebimento';
+    if(item.status === nextStatus){ alert('Este lançamento já está quitado.'); return; }
+    if(!confirm('Confirmar '+label+' de '+money(item.valor)+'?')) return;
+    try{
+      const today = new Date().toISOString().slice(0,10);
+      const {error} = await ctx.client.from('financeiro')
+        .update({status:nextStatus, data_pagamento:today})
+        .eq('id',item.id).eq('oficina_id',ctx.oficinaId);
+      if(error) throw error;
+      await window.opLoadBaseRecords();
+      alert('Lançamento atualizado para '+nextStatus+'.');
+    }catch(err){
+      console.error('Falha ao quitar lançamento:',err);
+      alert('Não foi possível atualizar o lançamento: '+(err.message||String(err)));
+    }
+  };
+
+  const previousSave = window.saveCurrentForm;
+  window.saveCurrentForm = async function(kind, index){
+    if(kind !== 'financeiro') return previousSave(kind, index);
+    const ctx = cloud();
+    if(!ctx){ alert('Sua sessão não está conectada. Entre novamente.'); return; }
+    const form = document.querySelector('#dataForm');
+    if(!form){ alert('Não encontrei o formulário aberto.'); return; }
+    const obj = Object.fromEntries(new FormData(form).entries());
+    if(!obj.tipo || !obj.categoria || !obj.descricao?.trim() || !obj.valor || !obj.status){
+      alert('Preencha tipo, categoria, descrição, valor e status.'); return;
+    }
+    const amount = Number(String(obj.valor).replace(',','.'));
+    if(!Number.isFinite(amount) || amount <= 0){ alert('Informe um valor maior que zero.'); return; }
+    obj.valor = String(amount);
+    obj.tipo = obj.tipo === 'Saída' ? 'Saída' : 'Entrada';
+    const allowed = obj.tipo === 'Entrada' ? ['Recebido','A receber'] : ['Pago','A pagar'];
+    if(!allowed.includes(obj.status)){ alert('O status não corresponde ao tipo de lançamento.'); return; }
+
+    const current = index === null ? null : localGet('financeiro')[index];
+    const payload = financePayload(obj, ctx);
+    try{
+      let result;
+      if(current?.id){
+        result = await ctx.client.from('financeiro').update(payload)
+          .eq('id', current.id).eq('oficina_id', ctx.oficinaId).select('id').single();
+      }else{
+        result = await ctx.client.from('financeiro').insert(payload).select('id').single();
+      }
+      if(result.error) throw result.error;
+      await window.opLoadBaseRecords();
+      if(typeof closeModal === 'function') closeModal();
+      if(typeof render === 'function') render();
+      alert('Lançamento financeiro salvo no banco online!');
+    }catch(err){
+      console.error('Falha ao salvar Financeiro online:', err);
+      alert('Não foi possível salvar no banco online: '+(err.message||String(err)));
+    }
+  };
+
+  const previousDelete = window.deleteItem;
+  window.deleteItem = async function(kind, index){
+    if(kind !== 'financeiro') return previousDelete(kind, index);
+    const ctx = cloud();
+    if(!ctx){ alert('Sua sessão não está conectada.'); return; }
+    const item = localGet('financeiro')[index];
+    if(!item) return;
+    if(!confirm('Tem certeza que deseja excluir este lançamento do banco online?')) return;
+    try{
+      const {error} = await ctx.client.from('financeiro').delete()
+        .eq('id', item.id).eq('oficina_id', ctx.oficinaId);
+      if(error) throw error;
+      await window.opLoadBaseRecords();
+    }catch(err){
+      console.error('Falha ao excluir lançamento financeiro:', err);
+      alert('Não foi possível excluir o lançamento online: '+(err.message||String(err)));
+    }
+  };
+
+  // Geração de cobrança da OS também passa a gravar no Financeiro online.
+  window.generateFinanceFromOS = async function(index){
+    const ctx = cloud();
+    if(!ctx){ alert('Sua sessão não está conectada. Entre novamente.'); return; }
+    const osList = localGet('os');
+    const os = osList[index];
+    if(!os){ alert('Não encontrei esta ordem de serviço.'); return; }
+    if(os.status !== 'Concluída'){ alert('Somente uma OS concluída pode gerar uma conta a receber.'); return; }
+    if(!os.id || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(os.id)){
+      alert('Esta OS ainda não possui um identificador online válido. Salve a OS no banco e tente novamente.'); return;
+    }
+    if(os.financeiroGerado || localGet('financeiro').some(x=>x.origemOSId===os.id)){
+      alert('Esta ordem de serviço já possui lançamento no Financeiro. Não foi criado outro.'); return;
+    }
+    const valor = Number(os.valor)||0;
+    if(valor <= 0){ alert('Informe um valor maior que zero na ordem de serviço antes de gerar a cobrança.'); return; }
+    const hoje = new Date().toISOString().slice(0,10);
+    const payload = {
+      oficina_id: ctx.oficinaId,
+      ordem_servico_id: os.id,
+      descricao: `OS ${String(index+1).padStart(4,'0')} - ${os.descricao || 'Serviço de oficina'}`,
+      tipo: 'Entrada',
+      categoria: 'Serviço',
+      valor: valor,
+      data_vencimento: hoje,
+      data_pagamento: null,
+      status: 'A receber'
+    };
+    try{
+      // Consulta antes de inserir para evitar duplicidade se o usuário repetir a ação.
+      const {data: existing, error: checkError} = await ctx.client.from('financeiro')
+        .select('id').eq('oficina_id', ctx.oficinaId).eq('ordem_servico_id', os.id).limit(1);
+      if(checkError) throw checkError;
+      if(existing?.length){
+        os.financeiroGerado = true; osList[index] = os; localPut('os', osList);
+        await window.opLoadBaseRecords();
+        alert('Esta OS já possui uma cobrança no Financeiro.'); return;
+      }
+      const {error} = await ctx.client.from('financeiro').insert(payload);
+      if(error) throw error;
+      const {error: osError} = await ctx.client.from('ordens_servico')
+        .update({financeiro_gerado:true})
+        .eq('id', os.id).eq('oficina_id', ctx.oficinaId);
+      if(osError) throw osError;
+      await window.opLoadBaseRecords();
+      alert('Conta a receber criada no Financeiro online com sucesso!');
+    }catch(err){
+      console.error('Erro ao gerar cobrança online:', err);
+      alert('Não foi possível gerar a cobrança: '+(err.message||String(err)));
+    }
+  };
+})();
+</script>
+
+
+<script>
+// OficinaPro IA 1.4 — Estoque e Peças sincronizados com Supabase.
+// Tabelas: pecas, movimentacoes_estoque e os_pecas.
+// Consultas e alterações sempre limitadas à oficina autenticada; RLS permanece ativo.
+(function(){
+  const localGet = key => { try { return JSON.parse(localStorage.getItem('op_'+key)||'[]'); } catch { return []; } };
+  const localPut = (key, value) => localStorage.setItem('op_'+key, JSON.stringify(value));
+  const cloud = () => window.opCloud;
+  const uuidOK = value => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(value||''));
+
+  function mapPart(row){
+    return {
+      id: row.id,
+      nome: row.nome || '',
+      codigo: row.codigo || '',
+      categoria: row.categoria || '',
+      fornecedor: '',
+      quantidade: String(row.quantidade ?? 0),
+      minimo: String(row.estoque_minimo ?? 0),
+      custo: String(row.custo_unitario ?? 0),
+      venda: String(row.preco_venda ?? 0)
+    };
+  }
+
+  function mapMovement(row, parts, osParts, osList){
+    const linked = (osParts||[]).find(x => x.peca_id === row.peca_id &&
+      String(row.motivo||'').includes('OS:'+x.ordem_servico_id));
+    const osIndex = linked ? osList.findIndex(o => o.id === linked.ordem_servico_id) : -1;
+    const part = parts.find(p => p.id === row.peca_id);
+    const rawDate = row.created_at || '';
+    return {
+      id: row.id,
+      pecaId: row.peca_id,
+      peca: part?.nome || 'Peça não encontrada',
+      codigo: part?.codigo || '',
+      tipo: row.tipo || '',
+      quantidade: String(row.quantidade ?? 0),
+      osNumero: osIndex >= 0 ? osIndex+1 : '',
+      osId: osIndex >= 0 ? osList[osIndex].id : '',
+      observacao: String(row.motivo||'').replace(/^OS:[0-9a-f-]+\s*\|\s*/i,''),
+      data: rawDate ? rawDate.slice(0,10) : ''
+    };
+  }
+
+  async function loadStock(ctx){
+    const [partsRes, movesRes, osPartsRes] = await Promise.all([
+      ctx.client.from('pecas').select('*').eq('oficina_id',ctx.oficinaId).order('created_at',{ascending:true}),
+      ctx.client.from('movimentacoes_estoque').select('*').eq('oficina_id',ctx.oficinaId).order('created_at',{ascending:true}),
+      ctx.client.from('os_pecas').select('*').eq('oficina_id',ctx.oficinaId).order('created_at',{ascending:true})
+    ]);
+    if(partsRes.error) throw partsRes.error;
+    if(movesRes.error) throw movesRes.error;
+    if(osPartsRes.error) throw osPartsRes.error;
+
+    const parts = (partsRes.data||[]).map(mapPart);
+    const rawOSParts = osPartsRes.data||[];
+    const osList = localGet('os');
+
+    // Reconstroi as peças aplicadas em cada OS a partir da tabela os_pecas.
+    osList.forEach(os => { os.pecas = []; });
+    rawOSParts.forEach(row => {
+      const os = osList.find(x => x.id === row.ordem_servico_id);
+      const part = parts.find(x => x.id === row.peca_id);
+      if(os && part){
+        os.pecas.push({
+          nome:part.nome, codigo:part.codigo,
+          quantidade:Number(row.quantidade)||0,
+          custoUnitario:Number(row.valor_unitario)||0
+        });
+      }
+    });
+    localPut('os',osList);
+    localPut('estoque',parts);
+    localPut('movimentacoesEstoque',(movesRes.data||[]).map(row=>mapMovement(row,parts,rawOSParts,osList)));
+  }
+
+  const previousLoad = window.opLoadBaseRecords;
+  window.opLoadBaseRecords = async function(){
+    const ctx=cloud();
+    if(!ctx) return;
+    await previousLoad();
+    try{
+      await loadStock(ctx);
+      if(typeof render==='function') render();
+    }catch(err){
+      console.error('Falha ao carregar Estoque online:',err);
+      alert('Não foi possível carregar o Estoque e Peças online: '+(err.message||String(err)));
+    }
+  };
+
+  const previousSave = window.saveCurrentForm;
+  window.saveCurrentForm = async function(kind,index){
+    if(kind!=='estoque' && kind!=='movEstoque') return previousSave(kind,index);
+    const ctx=cloud();
+    if(!ctx){alert('Sua sessão não está conectada. Entre novamente.');return;}
+    const form=document.querySelector('#dataForm');
+    if(!form){alert('Não encontrei o formulário aberto.');return;}
+    const obj=Object.fromEntries(new FormData(form).entries());
+
+    try{
+      if(kind==='estoque'){
+        if(!obj.nome?.trim()){alert('Informe o nome da peça.');return;}
+        const qty=Math.max(0,Number(obj.quantidade)||0);
+        const min=Math.max(0,Number(obj.minimo)||0);
+        const custo=Math.max(0,Number(obj.custo)||0);
+        const venda=Math.max(0,Number(obj.venda)||0);
+        if(!Number.isInteger(qty)||!Number.isInteger(min)){alert('Quantidade e estoque mínimo devem ser números inteiros.');return;}
+        const current=index===null?null:localGet('estoque')[index];
+        const payload={
+          oficina_id:ctx.oficinaId,
+          nome:obj.nome.trim(),
+          codigo:obj.codigo?.trim()||null,
+          categoria:obj.categoria||null,
+          estoque_minimo:min,
+          custo_unitario:custo,
+          preco_venda:venda
+        };
+        let result;
+        if(current?.id){
+          result=await ctx.client.from('pecas').update(payload)
+            .eq('id',current.id).eq('oficina_id',ctx.oficinaId).select('id').single();
+        }else{
+          payload.quantidade=qty;
+          result=await ctx.client.from('pecas').insert(payload).select('id').single();
+        }
+        if(result.error) throw result.error;
+
+        // O saldo inicial também gera histórico de entrada.
+        if(!current && qty>0){
+          const {error:moveError}=await ctx.client.from('movimentacoes_estoque').insert({
+            oficina_id:ctx.oficinaId, peca_id:result.data.id,
+            tipo:'Entrada', quantidade:qty, motivo:'Estoque inicial'
+          });
+          if(moveError){
+            await ctx.client.from('pecas').delete().eq('id',result.data.id).eq('oficina_id',ctx.oficinaId);
+            throw moveError;
+          }
+        }
+      }else{
+        const items=localGet('estoque');
+        const itemIndex=Number(obj.itemIndex);
+        const item=items[itemIndex];
+        const qty=Number(obj.quantidade);
+        if(!item?.id){alert('Peça inválida ou ainda não sincronizada.');return;}
+        if(!Number.isInteger(qty)||qty<=0){alert('Informe uma quantidade inteira maior que zero.');return;}
+        if(obj.tipo!=='Entrada'&&(Number(item.quantidade)||0)<qty){
+          alert('Saldo insuficiente. Disponível: '+(Number(item.quantidade)||0)+' unidade(s).');return;
+        }
+        let os=null;
+        if(obj.tipo==='Uso em OS'){
+          if(obj.osIndex===''){alert('Selecione a ordem de serviço.');return;}
+          os=localGet('os')[Number(obj.osIndex)];
+          if(!os?.id || !uuidOK(os.id)){alert('Salve a ordem de serviço online antes de vincular peças.');return;}
+        }
+        const reason=os ? (obj.observacao||'Peça aplicada na OS') : (obj.observacao||null);
+        // Uma única função SQL executa saldo, histórico e vínculo com OS na mesma transação.
+        const {error:movementError}=await ctx.client.rpc('registrar_movimentacao_estoque',{
+          p_oficina_id:ctx.oficinaId,
+          p_peca_id:item.id,
+          p_tipo:obj.tipo,
+          p_quantidade:qty,
+          p_motivo:reason,
+          p_ordem_servico_id:os?.id||null
+        });
+        if(movementError) throw movementError;
+      }
+
+      await window.opLoadBaseRecords();
+      if(typeof closeModal==='function') closeModal();
+      if(typeof render==='function') render();
+      alert(kind==='estoque'?'Peça salva no banco online!':'Movimentação registrada no banco online!');
+    }catch(err){
+      console.error('Falha ao salvar Estoque online:',err);
+      alert('Não foi possível salvar no banco online: '+(err.message||String(err)));
+    }
+  };
+
+  const previousDelete=window.deleteItem;
+  window.deleteItem=async function(kind,index){
+    if(kind!=='estoque') return previousDelete(kind,index);
+    const ctx=cloud();
+    if(!ctx){alert('Sua sessão não está conectada.');return;}
+    const item=localGet('estoque')[index];
+    if(!item?.id)return;
+    if(!confirm('Tem certeza que deseja excluir esta peça do banco online?'))return;
+    try{
+      const [moves,osParts]=await Promise.all([
+        ctx.client.from('movimentacoes_estoque').select('id').eq('oficina_id',ctx.oficinaId).eq('peca_id',item.id).limit(1),
+        ctx.client.from('os_pecas').select('id').eq('oficina_id',ctx.oficinaId).eq('peca_id',item.id).limit(1)
+      ]);
+      if(moves.error)throw moves.error;
+      if(osParts.error)throw osParts.error;
+      if(moves.data?.length||osParts.data?.length){
+        alert('Esta peça possui histórico de movimentações ou uso em OS e não pode ser excluída. Você pode editar o cadastro e manter o histórico.');
+        return;
+      }
+      const {error}=await ctx.client.from('pecas').delete()
+        .eq('id',item.id).eq('oficina_id',ctx.oficinaId);
+      if(error)throw error;
+      await window.opLoadBaseRecords();
+    }catch(err){
+      console.error('Falha ao excluir peça online:',err);
+      alert('Não foi possível excluir a peça: '+(err.message||String(err)));
+    }
+  };
+})();
+</script>
+
+
+<script>
+(function(){
+ const get=k=>{try{return JSON.parse(localStorage.getItem('op_'+k)||'[]')}catch{return []}},put=(k,v)=>localStorage.setItem('op_'+k,JSON.stringify(v)),cloud=()=>window.opCloud;
+ const uuid=v=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v||''));
+ async function load(ctx){
+  const [b,i,o]=await Promise.all([ctx.client.from('orcamentos').select('*').eq('oficina_id',ctx.oficinaId).order('created_at'),ctx.client.from('orcamento_itens').select('*').eq('oficina_id',ctx.oficinaId).order('created_at'),ctx.client.from('ordens_servico').select('id,orcamento_id').eq('oficina_id',ctx.oficinaId).not('orcamento_id','is',null)]);
+  if(b.error)throw b.error;if(i.error)throw i.error;if(o.error)throw o.error;
+  put('orcamentos',(b.data||[]).map(r=>{const c=get('clientes').find(x=>x.id===r.cliente_id),t=get('caminhoes').find(x=>x.id===r.caminhao_id),os=(o.data||[]).find(x=>x.orcamento_id===r.id);return{id:r.id,numero:r.numero,cliente_id:r.cliente_id,caminhao_id:r.caminhao_id,cliente:c?.nome||'',caminhao:t?.placa||'',dataEmissao:r.data_emissao||'',dataValidade:r.data_validade||'',status:r.status||'Rascunho',observacoes:r.observacoes||'',valor:Number(r.valor_total)||0,osId:os?.id||null,itens:(i.data||[]).filter(x=>x.orcamento_id===r.id).map(x=>({id:x.id,tipo:x.tipo,descricao:x.descricao,quantidade:Number(x.quantidade),valorUnitario:Number(x.valor_unitario)}))}}));
+ }
+ const priorLoad=window.opLoadBaseRecords;
+ window.opLoadBaseRecords=async function(){if(!cloud())return;await priorLoad();try{await load(cloud());if(typeof render==='function')render()}catch(e){console.error(e);alert('Erro ao carregar orçamentos: '+(e.message||e))}};
+ const priorSave=window.saveCurrentForm;
+ window.saveCurrentForm=async function(kind,index){
+  if(kind!=='orcamentos')return priorSave(kind,index);
+  const ctx=cloud(),f=document.querySelector('#dataForm');if(!ctx||!f){alert('Sessão desconectada ou formulário não encontrado.');return}
+  const fd=new FormData(f),cid=String(fd.get('cliente_id')||''),tid=String(fd.get('caminhao_id')||''),client=get('clientes').find(x=>x.id===cid),truck=tid?get('caminhoes').find(x=>x.id===tid):null;
+  if(!client||!uuid(client.id)){alert('Selecione um cliente cadastrado e sincronizado.');return}if(tid&&(!truck||!uuid(truck.id))){alert('Caminhão selecionado inválido.');return}
+  if(current?.osId){alert('Este orçamento já gerou uma Ordem de Serviço. Para preservar o histórico e evitar divergência de valores, não é possível editar o orçamento vinculado. Faça os ajustes diretamente na OS.');return}
+  const rows=[...f.querySelectorAll('.budget-item-row')];if(!rows.length){alert('Adicione pelo menos um item.');return}
+  const items=[];for(const r of rows){const tipo=r.querySelector('[name=item_tipo]').value,descricao=r.querySelector('[name=item_descricao]').value.trim(),quantidade=Number(r.querySelector('[name=item_quantidade]').value),valor=Number(r.querySelector('[name=item_valor]').value);if(!descricao||!Number.isFinite(quantidade)||quantidade<=0||!Number.isFinite(valor)||valor<0){alert('Confira descrição, quantidade e valor dos itens.');return}items.push({tipo,descricao,quantidade,valor_unitario:valor})}
+  const total=items.reduce((s,x)=>s+x.quantidade*x.valor_unitario,0),status=String(fd.get('status')||'Rascunho'),current=index===null?null:get('orcamentos')[index];
+  const payload={oficina_id:ctx.oficinaId,cliente_id:client.id,caminhao_id:truck?.id||null,data_emissao:String(fd.get('dataEmissao')||new Date().toISOString().slice(0,10)),data_validade:String(fd.get('dataValidade')||'')||null,status,observacoes:String(fd.get('observacoes')||'').trim()||null,valor_total:Number(total.toFixed(2))};
+  try{let id=current?.id;if(id){let u=await ctx.client.from('orcamentos').update(payload).eq('id',id).eq('oficina_id',ctx.oficinaId);if(u.error)throw u.error;let d=await ctx.client.from('orcamento_itens').delete().eq('orcamento_id',id).eq('oficina_id',ctx.oficinaId);if(d.error)throw d.error}else{payload.numero='ORC-'+Date.now().toString().slice(-8);let q=await ctx.client.from('orcamentos').insert(payload).select('id').single();if(q.error)throw q.error;id=q.data.id}
+   let z=await ctx.client.from('orcamento_itens').insert(items.map(x=>({...x,oficina_id:ctx.oficinaId,orcamento_id:id})));if(z.error)throw z.error;
+   await window.opLoadBaseRecords();if(typeof closeModal==='function')closeModal();if(typeof render==='function')render();alert('Orçamento salvo no banco online!')
+  }catch(e){console.error(e);alert('Falha ao salvar orçamento: '+(e.message||e))}
+ };
+ window.createOSFromBudget=async function(index){
+  const ctx=cloud(),budget=get('orcamentos')[index];
+  if(!ctx||!budget?.id){alert('Não foi possível localizar o orçamento ou a sessão.');return}
+  if(budget.status!=='Aprovado'){alert('Só é possível gerar uma OS a partir de um orçamento aprovado.');return}
+  if(budget.osId){alert('Este orçamento já possui uma Ordem de Serviço vinculada.');return}
+  if(!uuid(budget.cliente_id)|| (budget.caminhao_id&&!uuid(budget.caminhao_id))){alert('Cliente ou caminhão não está sincronizado corretamente.');return}
+  if(!Array.isArray(budget.itens)||!budget.itens.length){alert('Este orçamento não possui itens.');return}
+  const linhas=budget.itens.map(x=>`- ${x.tipo}: ${x.descricao} | Qtd.: ${x.quantidade} | Unit.: R$ ${Number(x.valorUnitario).toFixed(2).replace('.',',')} | Total: R$ ${(Number(x.quantidade)*Number(x.valorUnitario)).toFixed(2).replace('.',',')}`);
+  const descricao=`Gerada a partir do orçamento ${budget.numero}. Itens e valores:\n${linhas.join('\n')}`;
+  if(!confirm(`Gerar uma Ordem de Serviço para o orçamento ${budget.numero}, no valor de ${money(budget.valor)}?`))return;
+  try{
+   const payload={oficina_id:ctx.oficinaId,orcamento_id:budget.id,cliente_id:budget.cliente_id,caminhao_id:budget.caminhao_id||null,data_entrada:todayISO(),data_conclusao:null,descricao,diagnostico:`Origem: orçamento aprovado ${budget.numero}.`,servico_realizado:linhas.join('\n'),valor_cobrado:Number(budget.valor)||0,custo_mao_obra:null,outras_despesas:null,status:'Aberta',financeiro_gerado:false};
+   const result=await ctx.client.from('ordens_servico').insert(payload).select('id').single();
+   if(result.error)throw result.error;
+   await window.opLoadBaseRecords();
+   alert('Ordem de Serviço criada e vinculada ao orçamento com sucesso!');
+  }catch(e){
+   console.error('Falha ao converter orçamento em OS:',e);
+   if(e.code==='23505'){alert('Este orçamento já possui uma Ordem de Serviço. Atualize a página para visualizar.');await window.opLoadBaseRecords();return}
+   alert('Não foi possível gerar a Ordem de Serviço: '+(e.message||e));
+  }
+ };
+ const priorDelete=window.deleteItem;
+ window.deleteItem=async function(kind,index){if(kind!=='orcamentos')return priorDelete(kind,index);const ctx=cloud(),item=get('orcamentos')[index];if(!ctx||!item?.id)return;if(item.osId){alert('Este orçamento já possui uma Ordem de Serviço vinculada. A exclusão foi bloqueada para preservar o histórico.');return}if(!confirm('Excluir este orçamento e seus itens?'))return;try{const r=await ctx.client.from('orcamentos').delete().eq('id',item.id).eq('oficina_id',ctx.oficinaId);if(r.error)throw r.error;await window.opLoadBaseRecords()}catch(e){alert('Falha ao excluir orçamento: '+(e.message||e))}};
+})();
+</script>
+
+
+<script>
+// OficinaPro IA v2.6.6 — Salvamento transacional de compras.
+// Rascunhos são salvos pela RPC salvar_compra_rascunho; recebimento usa receber_compra.
+(function(){
+ const get=k=>{try{return JSON.parse(localStorage.getItem('op_'+k)||'[]')}catch{return []}};
+ const put=(k,v)=>localStorage.setItem('op_'+k,JSON.stringify(v));
+ const cloud=()=>window.opCloud;
+ const uuid=v=>/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(String(v||''));
+ const previousLoad=window.opLoadBaseRecords;
+ async function loadPurchases(ctx){
+  const [fr,cr,ir]=await Promise.all([
+   ctx.client.from('fornecedores').select('*').eq('oficina_id',ctx.oficinaId).order('nome'),
+   ctx.client.from('compras').select('*').eq('oficina_id',ctx.oficinaId).order('data_compra',{ascending:false}),
+   ctx.client.from('compra_itens').select('*').eq('oficina_id',ctx.oficinaId).order('created_at')
+  ]);
+  if(fr.error)throw fr.error;if(cr.error)throw cr.error;if(ir.error)throw ir.error;
+  const suppliers=(fr.data||[]).map(r=>({id:r.id,nome:r.nome||'',documento:r.documento||'',telefone:r.telefone||'',email:r.email||'',contato:r.contato||'',observacoes:r.observacoes||'',ativo:r.ativo!==false}));
+  const parts=get('estoque');
+  const financeRows=get('financeiro');
+  const purchases=(cr.data||[]).map(r=>{
+   const supplier=suppliers.find(x=>x.id===r.fornecedor_id);
+   const items=(ir.data||[]).filter(x=>x.compra_id===r.id).map(x=>{
+    const part=parts.find(p=>p.id===x.peca_id);
+    return {id:x.id,pecaId:x.peca_id,pecaNome:part?.nome||'Peça não encontrada',pecaCodigo:part?.codigo||'',quantidade:Number(x.quantidade)||0,custoUnitario:Number(x.custo_unitario)||0};
+   });
+   const total=items.reduce((sum,x)=>sum+x.quantidade*x.custoUnitario,0);
+   return {id:r.id,fornecedorId:r.fornecedor_id,fornecedorNome:supplier?.nome||'Fornecedor não encontrado',data:r.data_compra||'',numero:r.numero||'',observacoes:r.observacoes||'',status:r.status||'Rascunho',total:Number(r.valor_total??total)||0,itens:items,quantidade:items.reduce((sum,x)=>sum+x.quantidade,0),pecaId:items[0]?.pecaId||'',pecaNome:items[0]?.pecaNome||'',custoUnitario:items[0]?.custoUnitario??0,origemFinanceiroId:financeRows.find(f=>f.origemCompraId===r.id)?.id||null};
+  });
+  put('fornecedores',suppliers);put('compras',purchases);
+ }
+ window.opLoadBaseRecords=async function(){
+  if(!cloud())return;
+  await previousLoad();
+  try{await loadPurchases(cloud());if(typeof render==='function')render()}
+  catch(e){console.error('Falha ao carregar fornecedores e compras online:',e);alert('Não foi possível carregar Fornecedores e Compras: '+(e.message||e))}
+ };
+ const previousSave=window.saveCurrentForm;
+ window.saveCurrentForm=async function(kind,index){
+  if(kind!=='fornecedores'&&kind!=='compras')return previousSave(kind,index);
+  const ctx=cloud(),form=document.querySelector('#dataForm');
+  if(!ctx||!form){alert('Sessão desconectada ou formulário não encontrado.');return}
+  const fd=new FormData(form),obj=Object.fromEntries(fd.entries());
+  try{
+   if(kind==='fornecedores'){
+    const nome=String(obj.nome||'').trim();if(!nome){alert('Informe o nome do fornecedor.');return}
+    const current=index===null?null:get('fornecedores')[index];
+    const payload={oficina_id:ctx.oficinaId,nome,documento:String(obj.documento||'').trim()||null,telefone:String(obj.telefone||'').trim()||null,email:String(obj.email||'').trim()||null,contato:String(obj.contato||'').trim()||null,observacoes:String(obj.observacoes||'').trim()||null,ativo:true};
+    const result=current?.id
+      ? await ctx.client.from('fornecedores').update(payload).eq('id',current.id).eq('oficina_id',ctx.oficinaId)
+      : await ctx.client.from('fornecedores').insert(payload);
+    if(result.error)throw result.error;
+   }else{
+    const suppliers=get('fornecedores'),parts=get('estoque');
+    const supplier=suppliers.find(x=>x.id===String(obj.fornecedorId||''));
+    const part=parts.find(x=>String(x.id)===String(obj.pecaIndex||''));
+    const qty=Number(obj.quantidade),cost=Number(obj.custoUnitario);
+    if(!supplier||!uuid(supplier.id)){alert('Selecione um fornecedor cadastrado e sincronizado.');return}
+    if(!part?.id||!uuid(part.id)){alert('Selecione uma peça cadastrada no estoque online.');return}
+    if(!Number.isInteger(qty)||qty<=0||!Number.isFinite(cost)||cost<0){alert('Informe quantidade inteira maior que zero e custo válido.');return}
+    const current=index===null?null:get('compras')[index];
+    if(current&&current.status!=='Rascunho'){alert('Compras recebidas ou canceladas não podem ser editadas.');return}
+    const payload={oficina_id:ctx.oficinaId,fornecedor_id:supplier.id,data_compra:String(obj.data||new Date().toISOString().slice(0,10)),numero:String(obj.numero||'').trim()||null,status:'Rascunho',valor_total:Number((qty*cost).toFixed(2)),observacoes:String(obj.observacoes||'').trim()||null};
+    let purchaseId=current?.id;
+    if(current){
+      const u=await ctx.client.from('compras').update(payload).eq('id',purchaseId).eq('oficina_id',ctx.oficinaId);
+      if(u.error)throw u.error;
+      const d=await ctx.client.from('compra_itens').delete().eq('compra_id',purchaseId).eq('oficina_id',ctx.oficinaId);
+      if(d.error)throw d.error;
+    }else{
+      payload.numero=payload.numero||('COMP-'+Date.now().toString().slice(-8));
+      const q=await ctx.client.from('compras').insert(payload).select('id').single();
+      if(q.error)throw q.error;purchaseId=q.data.id;
+    }
+    const line=await ctx.client.from('compra_itens').insert({oficina_id:ctx.oficinaId,compra_id:purchaseId,peca_id:part.id,quantidade:qty,custo_unitario:Number(cost.toFixed(2))});
+    if(line.error)throw line.error;
+   }
+   await window.opLoadBaseRecords();if(typeof closeModal==='function')closeModal();if(typeof render==='function')render();
+   alert(kind==='fornecedores'?'Fornecedor salvo no banco online!':'Compra salva como rascunho no banco online!');
+  }catch(e){console.error('Falha ao salvar '+kind+':',e);alert('Não foi possível salvar: '+(e.message||e))}
+ };
+ window.receiveLocalPurchase=async function(index){
+  const ctx=cloud(),buy=get('compras')[index];
+  if(!ctx||!buy?.id){alert('Compra não encontrada ou sessão desconectada.');return}
+  if(buy.status!=='Rascunho'){alert('Somente compras em rascunho podem ser recebidas.');return}
+  if(!confirm('Confirmar recebimento desta compra? O estoque e o histórico serão atualizados juntos. Esta ação não poderá ser desfeita pelo botão de recebimento.'))return;
+  try{
+   const {data,error}=await ctx.client.rpc('receber_compra',{p_compra_id:buy.id});
+   if(error)throw error;
+   await window.opLoadBaseRecords();
+   alert('Compra recebida com sucesso! '+(data?.itens_recebidos??'')+' item(ns) processado(s). Estoque e histórico atualizados.');
+  }catch(e){console.error('Falha no recebimento transacional:',e);alert('Não foi possível receber a compra. Nenhuma alteração parcial foi confirmada. Detalhe: '+(e.message||e))}
+ };
+ const previousDelete=window.deleteItem;
+ window.deleteItem=async function(kind,index){
+  if(kind!=='fornecedores'&&kind!=='compras')return previousDelete(kind,index);
+  const ctx=cloud();if(!ctx){alert('Sessão desconectada.');return}
+  const item=get(kind)[index];if(!item?.id)return;
+  if(kind==='compras'&&item.status!=='Rascunho'){alert('Somente compras em rascunho podem ser excluídas. O histórico de compras recebidas deve ser preservado.');return}
+  if(kind==='fornecedores'){
+   const linked=await ctx.client.from('compras').select('id').eq('oficina_id',ctx.oficinaId).eq('fornecedor_id',item.id).limit(1);
+   if(linked.error){alert('Não foi possível verificar compras vinculadas: '+linked.error.message);return}
+   if(linked.data?.length){alert('Este fornecedor possui compras registradas e não pode ser excluído.');return}
+  }
+  if(!confirm(kind==='compras'?'Excluir esta compra em rascunho?':'Excluir este fornecedor?'))return;
+  try{const {error}=await ctx.client.from(kind).delete().eq('id',item.id).eq('oficina_id',ctx.oficinaId);if(error)throw error;await window.opLoadBaseRecords()}
+  catch(e){console.error(e);alert('Não foi possível excluir: '+(e.message||e))}
+ };
+})();
+</script>
+
+</body></html>
