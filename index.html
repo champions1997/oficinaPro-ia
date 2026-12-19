@@ -75,9 +75,10 @@
   <button type="button" data-page="fornecedores" onclick="setPage('fornecedores')"><span>♧</span> Fornecedores</button>
   <button type="button" data-page="compras" onclick="setPage('compras')"><span>🛒</span> Compras</button>
   <button type="button" data-page="relatorios" onclick="setPage('relatorios')"><span>▤</span> Relatórios</button>
+  <button type="button" data-page="equipe" onclick="setPage('equipe')"><span>♙</span> Equipe e permissões</button>
   <button type="button" data-page="assistente" onclick="setPage('assistente')"><span>✦</span> Assistente IA</button>
  </nav>
- <div class="sidebar-foot">Versão 2.8<br>Compras e fornecedores online.</div>
+ <div class="sidebar-foot">Versão 2.9<br>Equipe e perfis de acesso.</div>
 </aside>
 <main class="main">
  <header class="topbar"><div class="crumb">Oficina / <b id="crumb">Visão geral</b></div><div class="user"><div class="avatar">OP</div><div><b>Minha oficina</b><br><span style="color:#8290a2">Administrador</span></div></div></header>
@@ -124,7 +125,7 @@ if(!localStorage.getItem('op_movimentacoesEstoque'))put('movimentacoesEstoque',[
 if(!localStorage.getItem('op_fornecedores'))put('fornecedores',[]);
 if(!localStorage.getItem('op_compras'))put('compras',[]);
 
-const titles={dashboard:'Visão geral',clientes:'Clientes',caminhoes:'Caminhões',os:'Ordens de serviço',orcamentos:'Orçamentos',financeiro:'Financeiro',estoque:'Estoque e peças',fornecedores:'Fornecedores',compras:'Compras',relatorios:'Relatórios',assistente:'Assistente IA'};
+const titles={dashboard:'Visão geral',clientes:'Clientes',caminhoes:'Caminhões',os:'Ordens de serviço',orcamentos:'Orçamentos',financeiro:'Financeiro',estoque:'Estoque e peças',fornecedores:'Fornecedores',compras:'Compras',relatorios:'Relatórios',assistente:'Assistente IA',equipe:'Equipe e permissões'};
 const money=v=>(Number(v)||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 
 const currentMonthKey=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;};
@@ -167,6 +168,13 @@ function setPage(p){if(!titles[p])return;page=p;document.querySelectorAll('.nav 
 $('#nav').addEventListener('click',e=>{let b=e.target.closest('button[data-page]');if(b)setPage(b.dataset.page)});
 function render(){
  const c=$('#content');
+ if(page==='equipe'){
+  c.innerHTML=`<div class="heading"><div><h1>Equipe e permissões</h1><p>Gerencie os perfis de acesso vinculados à sua oficina.</p></div><button class="btn secondary" onclick="opCarregarEquipe()">↻ Atualizar</button></div>
+  <div class="notice">Nesta primeira etapa, você poderá consultar os usuários já vinculados à oficina e definir seus perfis. O convite de novos usuários e a aplicação das permissões diretamente nas políticas do banco serão habilitados em etapas seguintes. Não compartilhe contas: cada funcionário deve ter seu próprio login.</div>
+  <div id="opTeamStatus" class="panel" style="margin-top:16px"><div class="empty">Carregando equipe...</div></div>`;
+  if(window.opCarregarEquipe) window.opCarregarEquipe();
+  return;
+ }
  if(page==='dashboard'){
  const cl=get('clientes'),tr=get('caminhoes'),os=get('os'),orc=get('orcamentos'),parts=get('estoque'),fin=get('financeiro');
  const month=currentMonthKey(), monthOS=os.filter(x=>(x.dataOS||'').slice(0,7)===month);
@@ -657,6 +665,9 @@ function printDocumentWindow(title, body){
  w.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>${esc(title)}</title><style>
  *{box-sizing:border-box}body{font:14px Arial,sans-serif;color:#18212f;margin:28px}h1{font-size:23px;margin:0 0 4px}h2{font-size:15px;margin:22px 0 8px;border-bottom:1px solid #cbd5e1;padding-bottom:6px}.muted{color:#64748b;font-size:12px}.top{display:flex;justify-content:space-between;gap:20px;border-bottom:2px solid #1e3a5f;padding-bottom:14px}.pill{border:1px solid #94a3b8;border-radius:5px;padding:6px 10px;white-space:nowrap}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{border:1px solid #dbe2ea;border-radius:5px;padding:9px;min-height:52px}.field b{display:block;font-size:11px;color:#64748b;text-transform:uppercase;margin-bottom:5px}.field span{white-space:pre-wrap;overflow-wrap:anywhere}.wide{grid-column:1/-1}table{width:100%;border-collapse:collapse;margin-top:8px}th,td{border:1px solid #cbd5e1;padding:8px;text-align:left}th{background:#f1f5f9;font-size:12px}.total{text-align:right;font-size:18px;font-weight:bold;margin-top:14px}.signatures{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:70px}.signatures div{border-top:1px solid #334155;text-align:center;padding-top:8px;font-size:12px}.footer{margin-top:30px;color:#64748b;font-size:11px;text-align:center}@media print{body{margin:12mm}.no-print{display:none}}
  </style></head><body>${body}<div class="footer">OficinaPro IA — Documento gerado pelo sistema. Confira os dados antes de entregar ao cliente.</div><script>window.onload=()=>setTimeout(()=>window.print(),250)<\/script>
+
+
+
 
 </body></html>`);
  w.document.close();
@@ -1808,6 +1819,41 @@ async function analyzeWorkshopCase(){
   if(!confirm(kind==='compras'?'Excluir esta compra em rascunho?':'Excluir este fornecedor?'))return;
   try{const {error}=await ctx.client.from(kind).delete().eq('id',item.id).eq('oficina_id',ctx.oficinaId);if(error)throw error;await window.opLoadBaseRecords()}
   catch(e){console.error(e);alert('Não foi possível excluir: '+(e.message||e))}
+ };
+})();
+</script>
+
+
+<script>
+// OficinaPro IA 2.9 — consulta e gestão inicial de perfis da equipe.
+(function(){
+ const roleNames={proprietario:'Proprietário',gerente:'Gerente',mecanico:'Mecânico',atendente:'Atendente'};
+ const safe=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ window.opCarregarEquipe=async function(){
+  const box=document.getElementById('opTeamStatus'); if(!box)return;
+  const ctx=window.opCloud;
+  if(!ctx){box.innerHTML='<div class="empty">Entre na sua conta para consultar a equipe.</div>';return;}
+  box.innerHTML='<div class="empty">Consultando usuários e permissões...</div>';
+  try{
+   const me=await ctx.client.rpc('op_meu_perfil'); if(me.error)throw me.error;
+   const profile=Array.isArray(me.data)?me.data[0]:me.data;
+   if(!profile){box.innerHTML='<div class="empty">Não foi possível identificar seu perfil nesta oficina. Execute primeiro o SQL da versão 2.9.</div>';return;}
+   const isOwner=profile.cargo==='proprietario';
+   if(!isOwner){box.innerHTML=`<div class="empty"><b>Perfil: ${safe(roleNames[profile.cargo]||profile.cargo)}</b>Somente o proprietário pode administrar os perfis da equipe.</div>`;return;}
+   const result=await ctx.client.rpc('op_listar_equipe'); if(result.error)throw result.error;
+   const members=result.data||[];
+   box.innerHTML=`<h3>Usuários vinculados à oficina</h3><p style="font-size:12px;color:var(--muted);margin-top:-8px">${members.length} usuário(s) encontrado(s). O proprietário não pode ser rebaixado por esta tela.</p>
+    ${members.length?`<div class="table-wrap"><table><thead><tr><th>Usuário</th><th>Perfil atual</th><th>Novo perfil</th><th>Ação</th></tr></thead><tbody>${members.map(m=>`<tr><td><b>${safe(m.email||'E-mail não disponível')}</b><small style="display:block;color:var(--muted);font-size:10px">${safe(String(m.user_id||'').slice(0,8))}…</small></td><td><span class="tag ${m.cargo==='proprietario'?'green':'blue'}">${safe(roleNames[m.cargo]||m.cargo)}</span></td><td>${m.cargo==='proprietario'?'—':`<select id="op-role-${safe(m.user_id)}" style="padding:8px;border:1px solid var(--line);border-radius:8px"><option value="gerente" ${m.cargo==='gerente'?'selected':''}>Gerente</option><option value="mecanico" ${m.cargo==='mecanico'?'selected':''}>Mecânico</option><option value="atendente" ${m.cargo==='atendente'?'selected':''}>Atendente</option></select>`}</td><td>${m.cargo==='proprietario'?'—':`<button class="mini" onclick="opSalvarCargo('${safe(m.user_id)}')">Salvar</button>`}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">Nenhum usuário vinculado encontrado.</div>'}
+    <div class="notice">Perfis disponíveis: Gerente (gestão da operação), Mecânico (execução de serviços) e Atendente (atendimento e cadastros). A restrição efetiva de acesso a cada módulo será concluída junto com a próxima etapa de políticas de segurança do banco.</div>`;
+  }catch(e){console.error(e);box.innerHTML='<div class="empty"><b>Não foi possível carregar a equipe.</b>'+safe(e.message||e)+'<br><br>Confira se o SQL da versão 2.9 já foi executado no Supabase.</div>';}
+ };
+ window.opSalvarCargo=async function(userId){
+  const ctx=window.opCloud; if(!ctx)return;
+  const select=document.getElementById('op-role-'+userId); if(!select)return;
+  const cargo=select.value;
+  if(!confirm('Alterar o perfil deste usuário para '+(roleNames[cargo]||cargo)+'?'))return;
+  try{const {error}=await ctx.client.rpc('op_atualizar_cargo',{p_user_id:userId,p_cargo:cargo});if(error)throw error;alert('Perfil atualizado.');await window.opCarregarEquipe();}
+  catch(e){console.error(e);alert('Não foi possível alterar o perfil: '+(e.message||e));}
  };
 })();
 </script>
